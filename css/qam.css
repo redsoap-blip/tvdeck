@@ -143,7 +143,6 @@
   overflow-y: auto;
 }
 
-.quickaccessmenu_PanelSectionTitle,
 .quickaccesscontrols_PanelSectionTitle {
   text-transform: none;
   letter-spacing: 0;
@@ -152,7 +151,7 @@
   color: var(--tvdeck-label-2);
 }
 
-.quickaccessmenu_Label {
+.quickaccesscontrols_Label {
   font-size: 13px;
   color: var(--tvdeck-label-2);
 }
@@ -167,7 +166,7 @@
   color: var(--tvdeck-label-2);
 }
 
-.quickaccessmenu_LowBattery {
+.quickaccesscontrols_LowBattery {
   border-radius: var(--tvdeck-r-s);
   margin: 0 12px;
   text-transform: none;
@@ -176,7 +175,7 @@
 }
 
 /* Benachrichtigungen als Karten */
-.quickaccessmenu_QuickAccessNotifications > div + div::before {
+.quickaccesscontrols_QuickAccessNotifications > div + div::before {
   border-bottom-color: var(--tvdeck-separator) !important;
 }
 

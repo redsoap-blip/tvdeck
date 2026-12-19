@@ -7,14 +7,15 @@
    Item/ItemOuter/ItemIcon/ItemLabel/Active/Collapsed auf das falsche.
    Struktur: .mainmenu_Menu[role=menu] > div(ItemOuter) > [role=menuitem]
              > [Aktiv-Punkt (style 50%)] + Icon-div + Label (Marquee)
-   Einzelne Klassen-Hashes stehen in einfachen Anführungszeichen, damit
-   CSS Loader sie nicht „übersetzt“ (Stand Steam-Build 21.10.2026).
+   Zustandsklassen (Collapsed, Active, Blocked, Unselectable, VR) werden
+   als semantische Namen geschrieben und von CSS Loader auf die aktuellen
+   Steam-Hashes übersetzt.
    ========================================================================== */
 
 /* Platzhalter (ViewPlaceholder) und Menü teilen sich dieselbe Breitenvariable.
    Der Platzhalter ist der 240px-Slot; das Menü bleibt mit je 10px Luft links
    und rechts darin, sonst schneidet der Slot die rechte Panelkante ab. */
-[class*="1PGlK8mZ0CDISnm-gwJqo"] {
+.mainmenu_ViewPlaceholder {
   width: var(--main-menu-ingame-width, 240px);
 }
 
@@ -39,12 +40,12 @@
 }
 
 /* Eingeklappt (im Spiel, wenn die rechte Spalte den Fokus hat) */
-.mainmenu_Menu[class~='_3I23qeyanGptsMyU2bKr8w'] {
+.mainmenu_Menu.mainmenu_Collapsed {
   padding: 10px 0;
 }
 
 /* Steams Schatten-Leiste unten ausblenden */
-.mainmenu_Menu > [class~='_3kHmfV9Pej6JhVOBMGhcgq'] {
+.mainmenu_Menu > .mainmenu_FooterBoxShadow {
   display: none !important;
 }
 
@@ -58,7 +59,7 @@
   overflow: visible !important;
 }
 
-[class*="1BbM8Qq8OL5N8gL4PYH397"] {
+.mainmenu_ItemOuter {
   width: 100% !important;
 }
 
@@ -93,11 +94,11 @@
   display: none !important;
 }
 
-.mainmenu_Menu [role="menuitem"]:is([class~='_10bq5BppQ3fcLqTNXms8yA'], :has(> div[style*="50%"])) {
+.mainmenu_Menu [role="menuitem"]:is(.mainmenu_Active, :has(> div[style*="50%"])) {
   background: rgba(255, 255, 255, 0.14) !important;
 }
 
-.mainmenu_Menu [role="menuitem"]:is([class~='_10bq5BppQ3fcLqTNXms8yA'], :has(> div[style*="50%"])) > * {
+.mainmenu_Menu [role="menuitem"]:is(.mainmenu_Active, :has(> div[style*="50%"])) > * {
   color: var(--tvdeck-label) !important;
   font-weight: 600;
 }
@@ -131,10 +132,10 @@
   white-space: nowrap;
 }
 
-/* ItemLabel direkt über den Hash ansprechen (Substring, ohne führenden
-   Unterstrich) – deckt auch Einträge ab, bei denen das Label nicht das
-   letzte Kind ist, z. B. die Zeile des laufenden Spiels. */
-[class*="3x-ZK1MiNB1Uvo7Aa6qEBs"] {
+/* ItemLabel über die semantische Klasse ansprechen – deckt auch Einträge
+   ab, bei denen das Label nicht das letzte Kind ist, z. B. die Zeile des
+   laufenden Spiels. */
+.mainmenu_ItemLabel {
   min-width: 0;
   max-width: 100% !important;
   overflow: hidden;
@@ -143,12 +144,12 @@
 }
 
 /* Gesperrt / nicht wählbar */
-.mainmenu_Menu [role="menuitem"]:is([class~='_1OasTJ1Z0s-85JV-gq7cdy'], [class~='Tnas_GzVSJeHzAz_LuNyZ']) > * {
+.mainmenu_Menu [role="menuitem"]:is(.mainmenu_Blocked, .mainmenu_Unselectable) > * {
   color: var(--tvdeck-label-3) !important;
 }
 
 /* Eingeklappt: Einträge auf Icon-Breite */
-.mainmenu_Menu[class~='_3I23qeyanGptsMyU2bKr8w'] [role="menuitem"] {
+.mainmenu_Menu.mainmenu_Collapsed [role="menuitem"] {
   width: 100% !important;
   margin: 2px 0;
   padding: 0 0 0 24px !important;
@@ -164,8 +165,8 @@
    transform-Slide der Zeile (0.32s ease-in-out), ohne seitlichen Versatz.
    In Ruhelage ist das Item exakt zeilenbreit (margin 10+10px,
    width calc(100% - 20px)) – die Ausrichtung ändert dort nichts. */
-.mainmenu_Menu:not([class~='_1ABsh9UL8DKM0rWJXep1tc'])
-  > div:has(> [role="menuitem"][class~='_10bq5BppQ3fcLqTNXms8yA']) {
+.mainmenu_Menu:not(.mainmenu_VR)
+  > div:has(> [role="menuitem"].mainmenu_Active) {
   justify-content: flex-start !important;
 }
 
@@ -175,8 +176,8 @@
    Linksversatz 19px + Innenabstand 5px = 24px wie im ausgeklappten Zustand,
    der Versatz gleicht die Steam-Verschiebung aus (Kasten 16…50px im
    44px-Panel, Icon unverändert bei x=21px). */
-.mainmenu_Menu[class~='_3I23qeyanGptsMyU2bKr8w']:not([class~='_1ABsh9UL8DKM0rWJXep1tc'])
-  > div > [role="menuitem"][class~='_10bq5BppQ3fcLqTNXms8yA'] {
+.mainmenu_Menu.mainmenu_Collapsed:not(.mainmenu_VR)
+  > div > [role="menuitem"].mainmenu_Active {
   width: 34px !important;
   /* height/max-height bleiben wie im ausgeklappten Zustand „auto/none“:
      nur so kann die Höhe über min-height animieren (auto ist nicht
@@ -198,7 +199,7 @@
    Innen-/Außenabstand und Radius mit derselben Dauer/Kurve wie der
    Zeilen-Slide (Steam: transform 0.32s ease-in-out bzw. Menübreite).
    height/max-height bleiben unangetastet (auto ist nicht interpolierbar). */
-.mainmenu_Menu > div > [role="menuitem"][class~='_10bq5BppQ3fcLqTNXms8yA'] {
+.mainmenu_Menu > div > [role="menuitem"].mainmenu_Active {
   transition: transform var(--tvdeck-dur) var(--tvdeck-spring), background-color 0.15s ease,
     box-shadow var(--tvdeck-dur) var(--tvdeck-ease), width 0.32s ease-in-out,
     min-height 0.32s ease-in-out, margin 0.32s ease-in-out, padding 0.32s ease-in-out,
@@ -236,12 +237,6 @@
    ========================================================================== */
 ._xfZ18oWU_ScrollMask {
   background-color: transparent !important;
-}
-
-/* Äußeres AppRunning-Element: Breite begrenzen, damit die breitere Sidebar
-   keinen horizontalen Überlauf erzeugt (Muster aus Full Screen Menus). */
-[class*="12NNtyso3nbzJGi2XxHzcN"] {
-  max-width: 100%;
 }
 
 ._xfZ18oWU_NavigationColumn {
