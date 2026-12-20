@@ -38,6 +38,12 @@
     "css/recent-at-bottom.css": [
       "sp"
     ],
+    "css/titles-above-cards.css": [
+      "sp"
+    ],
+    "css/home-card-lift.css": [
+      "sp"
+    ],
     "css/game.css": [
       "sp"
     ],
@@ -194,30 +200,6 @@
       "values": {
         "Yes": {
           "css/options/friend-playing.css": [
-            "sp"
-          ]
-        },
-        "No": {}
-      }
-    },
-    "Titles Above Cards": {
-      "type": "checkbox",
-      "default": "Yes",
-      "values": {
-        "Yes": {
-          "css/options/titles-above-cards.css": [
-            "sp"
-          ]
-        },
-        "No": {}
-      }
-    },
-    "Home Card Lift": {
-      "type": "checkbox",
-      "default": "Yes",
-      "values": {
-        "Yes": {
-          "css/options/home-card-lift.css": [
             "sp"
           ]
         },

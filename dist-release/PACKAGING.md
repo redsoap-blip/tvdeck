@@ -19,6 +19,8 @@ tvdeck-1.1.14.zip
         ├── home.css
         ├── no-home-tabs.css
         ├── recent-at-bottom.css
+        ├── titles-above-cards.css
+        ├── home-card-lift.css
         ├── game.css
         ├── settings.css
         ├── mainmenu.css
@@ -29,8 +31,6 @@ tvdeck-1.1.14.zip
             ├── footer-hidden.css
             ├── friend-playing.css
             ├── reduce-transparency.css
-            ├── titles-above-cards.css
-            ├── home-card-lift.css
             ├── play-caret-focus.css
             └── tabular-nums.css
 ```
@@ -125,11 +125,11 @@ CSS Loader installs themes under `~/homebrew/themes/<folder>`. Unzipping the arc
 - [ ] Check Home, Library, game details, Main Menu, Quick Access, toasts, keyboard and Settings screens.
 - [ ] Toggle every option and confirm the expected CSS is applied and reverted.
 - [ ] Check the bottom-docked recent-games row on the target resolution: row reachable by focus, labels not clipped, artwork acceptable (always on, no switch).
-- [ ] Check `Titles Above Cards` on and off: header hidden, label above the card, first row not covered; the label sits above the docked row, nothing clipped.
+- [ ] Check the always-on above-card label: header hidden, label above the card, first row not covered; the label sits above the docked row, nothing clipped.
 - [ ] Check `Hide friends playing` on and off on portrait cards.
 - [ ] Confirm default options match the README table.
 - [ ] Font check: `grep -rn font-family css/` returns nothing; no font file is present in the zip, so Decky's font plugin keeps control.
-- [ ] `Home Card Lift` defaults to `Yes` and injects `css/options/home-card-lift.css`; with `No` the cards fall back to Steam's square corners.
+- [ ] Home/Library cards always use the rounded, clipped, lifted style from `css/home-card-lift.css` (no switch).
 - [ ] `Play Caret Focus` defaults to `Yes` and injects `css/options/play-caret-focus.css`; with `No` the Play button's dropdown arrow falls back to tvdeck's white focus background.
 - [ ] `Tabular Numbers` defaults to `Yes` and injects `css/options/tabular-nums.css`; with `No` the clock, battery and download numbers keep proportional digits.
 - [ ] Check against the current Steam client on the test device; do not claim a specific Steam version in the README.

@@ -24,8 +24,8 @@ Shots taken at 3840×2160 with default options on a 16:9 setup. They live in the
 - Glass/blur styling for Game Mode surfaces, with an option to reduce transparency.
 - Home screen reduced to a single Top Shelf-like row: the tabbed content area under the hero artwork is hidden (`css/no-home-tabs.css`).
 - Recent-games row docked to the bottom edge of the screen while keeping the artwork full-bleed (always on, no switch).
-- Optional **Titles Above Cards** mode that moves the focused game's label above the card row and hides the "Recent Games" header.
-- Optional **Home Card Lift** mode, on by default, that rounds, clips and lifts the Home/Library cards.
+- Focused game label above the card row with the "Recent Games" header hidden (always on, no switch).
+- Rounded, clipped and lifted Home/Library cards (always on, no switch).
 - Optional **Play Caret Focus** mode, on by default, that gives the Play button's dropdown arrow a solid dark block while focused, so the two halves of the button stay distinguishable.
 - Optional switch to hide friend avatars on game cards ("Hide friends playing").
 - Optional switch for tabular figures, so clock, battery and download numbers stop shifting.
@@ -64,9 +64,9 @@ Keep the extracted folder named `tvdeck`, because theme assets are served by fol
 | Tabular Numbers | Yes · No | Yes | Gives clock, battery and download numbers equal-width digits so they stop shifting. |
 | Colors | Accent Color · Toggle Color (colour pickers) | `#0A84FF` / `#30D158` | Sets the accent colour and the switch/toggle colour via CSS variables. |
 | Hide friends playing | Yes · No | Yes | Hides the friend-avatar bar on portrait game cards (recent games, library grid, game details and similar). |
-| Titles Above Cards | Yes · No | Yes | Hides the "Recent Games" header and moves the focused game's label (name, 2-week playtime, friends playing) above the card row; the label is anchored to the card's top edge, so no fixed offset is used. The row itself is always docked at the bottom, so the label sits above it; the label zone above the row is reserved by padding, so the first row is not covered. With `No`, labels stay below the cards, as in vanilla Steam. |
-| Home Card Lift | Yes · No | Yes | Rounds the Home/Library cards to 12px, clips the artwork so the corners are really cut, adds a top highlight and a 1px inner contour, and lifts the card with a soft shadow. With `No`, cards keep Steam's square corners. |
 | Play Caret Focus | Yes · No | Yes | On the game detail page, turns the dropdown arrow segment of the "Play" button into a solid `#0e141b` block with a white triangle while it is focused, so it reads as clearly different from focusing the Play label. With `No`, the arrow segment stays on tvdeck's white focus background and is hard to tell apart from the label. |
+
+The recent-games row is always docked at the bottom, the focused game's label always sits above the card row with the "Recent Games" header hidden, and Home/Library cards always use the rounded, clipped, lifted style; none of these have a switch.
 
 ## Differences from tvOS Deck
 
@@ -78,8 +78,8 @@ tvdeck is derived from [**tvOS Deck**](https://github.com/zoyekerako/tvos-deck) 
 | Font control | Bundled SF Pro / Inter | No font stacks; text keeps Steam's fonts |
 | Footer default | Minimal | Steam Default |
 | Recent Games At Bottom | Not available | New fixed bottom-docked mode (no switch) |
-| Titles Above Cards | Not available | New optional above-card label mode |
-| Home Card Lift | Not available | New optional rounding/clipping mode, on by default |
+| Titles Above Cards | Not available | New fixed above-card label mode (no switch) |
+| Home Card Lift | Not available | New fixed rounding/clipping mode (no switch) |
 | Play Caret Focus | Not available | New optional play-caret highlight, on by default |
 | Fullscreen recent background | Optional switch | Removed |
 | Tabular figures | Not available | New optional switch, on by default |

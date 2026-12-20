@@ -17,8 +17,8 @@
 
 /* ---- Spiele-Kacheln (Startseite + Bibliothek) -------------------------- */
 /* Karten-Geometrie und -Aussehen (圆角 / 裁剪 / 底色 / 描边 / 阴影 / 过渡)
-   liegen ausschließlich in css/options/home-card-lift.css, gesteuert über die
-   Option „Home Card Lift“. Hier bleibt nur tvdeck-eigene Dynamik: Ruhe-Transform,
+   liegen ausschließlich in css/home-card-lift.css (fester Bestandteil des Themes).
+   Hier bleibt nur tvdeck-eigene Dynamik: Ruhe-Transform,
    Fokus-Skalierung und Parallax. Dadurch schreibt kein zweiter Ort mehr
    border-radius auf denselben Container.
    Klassen doppelt = höhere Spezifität ohne !important, damit die

@@ -44,13 +44,11 @@
 | Tabular Numbers（数字等宽对齐） | Yes · No | Yes |
 | Colors（配色） | 强调色、开关色 | `#0A84FF` / `#30D158` |
 | Hide friends playing（隐藏好友动态） | Yes · No | Yes |
-| Titles Above Cards（标题上移） | Yes · No | Yes |
-| Home Card Lift（卡片浮起） | Yes · No | Yes |
 | Play Caret Focus（开始游戏箭头聚焦高亮） | Yes · No | Yes |
 
 ## 说明
 
-- 最近游戏卡片行固定停靠在屏幕底部（无开关）；`Titles Above Cards` 会把当前聚焦游戏的标签移到卡片上方，并隐藏「Recent Games」页头。
+- 最近游戏卡片行固定停靠在屏幕底部，当前聚焦游戏的标签固定显示在卡片上方并隐藏「Recent Games」页头；封面卡片固定使用圆角、裁剪与浮起效果（以上均无开关）。
 - Steam 菜单与快捷访问是独立的覆盖窗口，无法模糊其后的游戏画面，因此使用不透明玻璃底色。
 - 主题不设置任何字体栈，文字沿用 Steam 自身字体，把字体控制权留给字体插件。
 - 非官方粉丝主题，与 Apple、Valve 无关联。
