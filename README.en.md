@@ -44,15 +44,13 @@ The folder name must stay `tvdeck`: CSS Loader serves theme files by folder name
 | Tabular Numbers | Yes · No | Yes |
 | Colors | Accent color, toggle color | `#0A84FF` / `#30D158` |
 | Hide friends playing | Yes · No | Yes |
-| Recent Games At Bottom | Yes · No | Yes |
 | Titles Above Cards | Yes · No | Yes |
 | Home Card Lift | Yes · No | Yes |
 | Play Caret Focus | Yes · No | Yes |
 
 ## Notes
 
-- `Titles Above Cards` moves the focused game's label above the recent-games row and hides the "Recent Games" header;
-  with `Recent Games At Bottom` the row stays docked at the bottom and the label follows it upwards.
+- The recent-games row is always docked at the bottom edge of the screen (no switch); `Titles Above Cards` moves the focused game's label above the card row and hides the "Recent Games" header.
 - The Steam menu and Quick Access are separate overlay windows and cannot blur the game behind them, so they use
   opaque glass.
 - The theme sets no font stacks; text keeps Steam's own fonts so font plugins stay in control.

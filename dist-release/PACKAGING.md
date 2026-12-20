@@ -7,7 +7,7 @@ This file describes how to build and check the release archive. It does not desc
 The zip must contain a single top-level folder named `tvdeck`, not loose files:
 
 ```
-tvdeck-1.1.9.zip
+tvdeck-1.1.14.zip
 └── tvdeck/
     ├── theme.json
     ├── LICENSE
@@ -18,6 +18,7 @@ tvdeck-1.1.9.zip
         ├── shell.css
         ├── home.css
         ├── no-home-tabs.css
+        ├── recent-at-bottom.css
         ├── game.css
         ├── settings.css
         ├── mainmenu.css
@@ -27,7 +28,6 @@ tvdeck-1.1.9.zip
             ├── footer-minimal.css
             ├── footer-hidden.css
             ├── friend-playing.css
-            ├── recent-at-bottom.css
             ├── reduce-transparency.css
             ├── titles-above-cards.css
             ├── home-card-lift.css
@@ -54,7 +54,7 @@ tvdeck/
 
 ## File name
 
-`tvdeck-1.1.9.zip` — theme name plus the `version` value from `theme.json`.
+`tvdeck-1.1.14.zip` — theme name plus the `version` value from `theme.json`.
 
 ## Must be included
 
@@ -86,7 +86,7 @@ Run from the parent directory of the theme, so the zip root is the folder itself
 
 ```
 cd "$HOME/homebrew/themes"      # <themes-dir>: the parent folder of tvdeck/
-zip -r tvdeck-1.1.9.zip tvdeck \
+zip -r tvdeck-1.1.14.zip tvdeck \
   -x "tvdeck/config_USER.json" \
   -x "tvdeck/README.md" \
   -x "tvdeck/README.en.md" \
@@ -102,7 +102,7 @@ zip -r tvdeck-1.1.9.zip tvdeck \
 Then verify the contents before release:
 
 ```
-unzip -l tvdeck-1.1.9.zip
+unzip -l tvdeck-1.1.14.zip
 ```
 
 The first path component of every entry must be `tvdeck/`.
@@ -117,15 +117,15 @@ CSS Loader installs themes under `~/homebrew/themes/<folder>`. Unzipping the arc
 
 ## Pre-release checklist (manual)
 
-- [ ] `theme.json` parses as JSON; `name` is `tvdeck`, `version` is `1.1.9`, `manifest_version` is `9`, `author` is `Honchane`, and `id` is unchanged.
+- [ ] `theme.json` parses as JSON; `name` is `tvdeck`, `version` is `1.1.14`, `manifest_version` is `9`, `author` is `Honchane`, and `id` is unchanged.
 - [ ] Every path in `inject` and every patch value path exists inside the zip.
 - [ ] `config_USER.json` is absent from the zip.
 - [ ] Zip has a single top-level `tvdeck/` folder and no sibling theme folder.
 - [ ] Fresh install into `~/homebrew/themes/tvdeck` on a real device; enable in CSS Loader.
 - [ ] Check Home, Library, game details, Main Menu, Quick Access, toasts, keyboard and Settings screens.
 - [ ] Toggle every option and confirm the expected CSS is applied and reverted.
-- [ ] Check `Recent Games At Bottom` on the target resolution: row reachable by focus, labels not clipped, artwork acceptable.
-- [ ] Check `Titles Above Cards` on and off: header hidden, label above the card, first row not covered; then check it combined with `Recent Games At Bottom` (label sits above the docked row, nothing clipped).
+- [ ] Check the bottom-docked recent-games row on the target resolution: row reachable by focus, labels not clipped, artwork acceptable (always on, no switch).
+- [ ] Check `Titles Above Cards` on and off: header hidden, label above the card, first row not covered; the label sits above the docked row, nothing clipped.
 - [ ] Check `Hide friends playing` on and off on portrait cards.
 - [ ] Confirm default options match the README table.
 - [ ] Font check: `grep -rn font-family css/` returns nothing; no font file is present in the zip, so Decky's font plugin keeps control.

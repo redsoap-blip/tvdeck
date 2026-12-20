@@ -1,5 +1,5 @@
 /* Recent Games: Kartenzeile + Spielname/Laufzeit unten andocken.
-   Nur aktiv, wenn die Option "Recent Games At Bottom" auf "Yes" steht. */
+   Fester Bestandteil des Themes (keine Option). */
 
 /* 1) Der Abschnitt selbst positioniert nur das Karten-Cluster. */
 .gamepadhome_RecentSection_39tNv {

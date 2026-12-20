@@ -1,6 +1,6 @@
 {
   "name": "tvdeck",
-  "version": "1.1.13",
+  "version": "1.1.14",
   "manifest_version": 9,
   "tabs": {
     "all": [
@@ -33,6 +33,9 @@
       "sp"
     ],
     "css/no-home-tabs.css": [
+      "sp"
+    ],
+    "css/recent-at-bottom.css": [
       "sp"
     ],
     "css/game.css": [
@@ -191,18 +194,6 @@
       "values": {
         "Yes": {
           "css/options/friend-playing.css": [
-            "sp"
-          ]
-        },
-        "No": {}
-      }
-    },
-    "Recent Games At Bottom": {
-      "type": "checkbox",
-      "default": "Yes",
-      "values": {
-        "Yes": {
-          "css/options/recent-at-bottom.css": [
             "sp"
           ]
         },

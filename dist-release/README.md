@@ -23,7 +23,7 @@ Shots taken at 3840×2160 with default options on a 16:9 setup. They live in the
 - tvOS-style card sizing, focus scaling and parallax focus effect.
 - Glass/blur styling for Game Mode surfaces, with an option to reduce transparency.
 - Home screen reduced to a single Top Shelf-like row: the tabbed content area under the hero artwork is hidden (`css/no-home-tabs.css`).
-- Optional **Recent Games At Bottom** mode that docks the recent-games row to the bottom edge of the screen while keeping the artwork full-bleed.
+- Recent-games row docked to the bottom edge of the screen while keeping the artwork full-bleed (always on, no switch).
 - Optional **Titles Above Cards** mode that moves the focused game's label above the card row and hides the "Recent Games" header.
 - Optional **Home Card Lift** mode, on by default, that rounds, clips and lifts the Home/Library cards.
 - Optional **Play Caret Focus** mode, on by default, that gives the Play button's dropdown arrow a solid dark block while focused, so the two halves of the button stay distinguishable.
@@ -43,7 +43,7 @@ Shots taken at 3840×2160 with default options on a 16:9 setup. They live in the
 ## Installation
 
 1. Install **Decky Loader** and then the **CSS Loader** plugin from Decky's plugin store.
-2. Download the release archive (`tvdeck-1.1.13.zip`) and extract it so that the folder is named `tvdeck`.
+2. Download the release archive (`tvdeck-1.1.14.zip`) and extract it so that the folder is named `tvdeck`.
    The archive is an install-only package (`theme.json`, `LICENSE`, `css/`); it contains no README or screenshots.
 3. Copy that folder to `~/homebrew/themes/tvdeck`.
    The final path should be `~/homebrew/themes/tvdeck/theme.json`.
@@ -64,8 +64,7 @@ Keep the extracted folder named `tvdeck`, because theme assets are served by fol
 | Tabular Numbers | Yes · No | Yes | Gives clock, battery and download numbers equal-width digits so they stop shifting. |
 | Colors | Accent Color · Toggle Color (colour pickers) | `#0A84FF` / `#30D158` | Sets the accent colour and the switch/toggle colour via CSS variables. |
 | Hide friends playing | Yes · No | Yes | Hides the friend-avatar bar on portrait game cards (recent games, library grid, game details and similar). |
-| Recent Games At Bottom | Yes · No | Yes | Pins the recent-games row and its labels to the bottom edge; the section background still covers the full window height. |
-| Titles Above Cards | Yes · No | Yes | Hides the "Recent Games" header and moves the focused game's label (name, 2-week playtime, friends playing) above the card row; the label is anchored to the card's top edge, so no fixed offset is used. Combined with `Recent Games At Bottom` the row stays docked at the bottom and the label sits above it; the label zone above the row is reserved by padding, so the first row is not covered. With `No`, labels stay below the cards, as in vanilla Steam. |
+| Titles Above Cards | Yes · No | Yes | Hides the "Recent Games" header and moves the focused game's label (name, 2-week playtime, friends playing) above the card row; the label is anchored to the card's top edge, so no fixed offset is used. The row itself is always docked at the bottom, so the label sits above it; the label zone above the row is reserved by padding, so the first row is not covered. With `No`, labels stay below the cards, as in vanilla Steam. |
 | Home Card Lift | Yes · No | Yes | Rounds the Home/Library cards to 12px, clips the artwork so the corners are really cut, adds a top highlight and a 1px inner contour, and lifts the card with a soft shadow. With `No`, cards keep Steam's square corners. |
 | Play Caret Focus | Yes · No | Yes | On the game detail page, turns the dropdown arrow segment of the "Play" button into a solid `#0e141b` block with a white triangle while it is focused, so it reads as clearly different from focusing the Play label. With `No`, the arrow segment stays on tvdeck's white focus background and is hard to tell apart from the label. |
 
@@ -73,12 +72,12 @@ Keep the extracted folder named `tvdeck`, because theme assets are served by fol
 
 tvdeck is derived from [**tvOS Deck**](https://github.com/zoyekerako/tvos-deck) by **K€YOZ** (upstream version 1.1.0). The main differences in this build:
 
-| Area | tvOS Deck (upstream) | tvdeck 1.1.13 |
+| Area | tvOS Deck (upstream) | tvdeck 1.1.14 |
 | --- | --- | --- |
 | Option labels | Partly Chinese (`跟随系统字体`, `隐藏好友正在游玩`) | All labels in English |
 | Font control | Bundled SF Pro / Inter | No font stacks; text keeps Steam's fonts |
 | Footer default | Minimal | Steam Default |
-| Recent Games At Bottom | Not available | New optional bottom-docked mode |
+| Recent Games At Bottom | Not available | New fixed bottom-docked mode (no switch) |
 | Titles Above Cards | Not available | New optional above-card label mode |
 | Home Card Lift | Not available | New optional rounding/clipping mode, on by default |
 | Play Caret Focus | Not available | New optional play-caret highlight, on by default |
@@ -87,13 +86,13 @@ tvdeck is derived from [**tvOS Deck**](https://github.com/zoyekerako/tvos-deck) 
 | Home layout | Tabbed content hidden via `no-home-tabs.css` | Same rule, kept intentionally |
 | Friend avatar toggle | Present under a Chinese label, default Yes | Present as "Hide friends playing", default Yes |
 | Label spacing | — | Extra offset between card and game label, used by the bottom-docked mode |
-| Version / author | 1.1.0, K€YOZ | 1.1.13, Honchane |
+| Version / author | 1.1.0, K€YOZ | 1.1.14, Honchane |
 
 The rest of the styling, including most CSS rules and token values, comes from upstream. See the licence section below.
 
 ## Known limitations
 
-- **Recent Games At Bottom is a trade-off.** The recent-games row is fixed to the bottom of the viewport, while its background layer is stretched over the whole window. On some layouts the artwork crop or the label area may look different from the default home screen; check it on your own display.
+- **The bottom-docked recent-games row is a trade-off.** The recent-games row is fixed to the bottom of the viewport, while its background layer is stretched over the whole window. On some layouts the artwork crop or the label area may look different from the default home screen; check it on your own display.
 - **Steam UI updates can break selectors.** The theme targets hashed Steam class names. A Steam client update may rename them and cause parts of the theme to stop applying until the theme is updated. No specific Steam version is guaranteed.
 - **Main Menu and Quick Access are separate overlay windows.** They cannot blur the game behind them, so they use opaque glass instead of a true backdrop blur.
 - **No font stacks are set.** The theme deliberately leaves typography to Steam and to font plugins such as Decky's font plugin; nothing here overrides `font-family`.
