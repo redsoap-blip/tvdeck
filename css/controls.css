@@ -401,7 +401,12 @@ button.gamepaddropdown_DropDownControlButton.DialogButton {
   .Download, .Update, .PreLoad, .Install, .Stop) {
   background: transparent !important;
   color: var(--tvdeck-label) !important;
-  border-radius: var(--tvdeck-r-s);
+  /* Steam 更新后给「开始游戏 / 停止 / 更新」等操作项多加了一个变体类
+     （library_ContextMenuAction，当前哈希 OTYVuJUC6q4-），其
+     `.BasicUIContextMenu .OTYVuJUC6q4- { border-radius: 0 }` 特异性 (0,2,0)
+     高于本选择器 (0,1,0)，会把圆角压成直角。用 !important 与同块其它属性
+     保持一致，不依赖 Steam 的哈希类名或菜单外层结构。 */
+  border-radius: var(--tvdeck-r-s) !important;
   padding: 12px 18px !important;
   font-weight: 500;
   transition: transform var(--tvdeck-dur) var(--tvdeck-spring), background-color 0.12s ease !important;
