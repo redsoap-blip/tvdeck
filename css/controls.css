@@ -690,6 +690,17 @@ img.avatar {
   border-radius: 50% !important;
 }
 
+/* 顶栏与主菜单的当前用户头像：与其他头像统一为 r-s 圆角（覆盖全局 50% 圆形） */
+.header_CurrentUserAvatar,
+.header_CurrentUserAvatar img,
+.header_CurrentUserAvatar img.avatar,
+.mainmenu_CurrentUserAvatar,
+.mainmenu_CurrentUserAvatar img,
+.mainmenu_CurrentUserAvatar img.avatar {
+  border-radius: var(--tvdeck-r-s) !important;
+  overflow: hidden;
+}
+
 /* 好友悬浮资料弹窗（portal 渲染在页面根下，QAM 与主窗口都会出现）：
    头像圆角；容器同半径圆角让容器阴影跟随圆角走；img 自带的 box-shadow 去掉
    （圆角裁剪 + img 阴影叠加时会在头像右侧多出一条重复头像图像的阴影条），容器阴影保留 */

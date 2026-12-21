@@ -10,6 +10,7 @@
 ### Rounded-corner fixes (ported from tvdeck Home Bundle 1.3.0)
 
 - **Friend avatars unified**: all `img.avatar` default to circles; the game details friend section, Quick Access friend list and activity feed avatars use `--tvdeck-r-s`, the friend hover popup avatar uses `--tvdeck-r-m`.
+- **Current-user avatar**: the top bar and main menu current-user avatars use `--tvdeck-r-s` rounded-square corners instead of a 50% circle.
 - **Game details friend section**: friend cards/containers get `--tvdeck-r-m` with clipping; the `+N` remainder tile in the "friends recently played" grid gets `--tvdeck-r-s`.
 - **Friend hover popup**: popup panel `--tvdeck-r-l`; avatar and `avatarHolder` `--tvdeck-r-m`; the image's own box-shadow is removed (rounded clipping + image shadow could leave a repeated-image strip beside the avatar).
 - **Activity feed**: shared-screenshot thumbnails (`appactivityday_CarouselThumb` / `ImageWrapper`) get `--tvdeck-r-s` with clipping.
