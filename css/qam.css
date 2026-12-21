@@ -64,7 +64,7 @@
   box-sizing: border-box;
   padding: 7px 4px 7px 12px;
   background-clip: content-box !important;
-  border-radius: 20px;
+  border-radius: var(--tvdeck-r-l);
   color: var(--tvdeck-label-2) !important;
   background-color: transparent !important;
   animation: none !important;
@@ -215,4 +215,17 @@
 
 .soundtrackcontrols_IconButton.gpfocus svg path {
   fill: var(--tvdeck-focus-fg) !important;
+}
+
+/* CSS Loader plugin UI: keep first/last slider notch labels inside the panel
+   (Decky SliderField centers labels under the end notches, so long names clip). */
+.CSSLoader_ThemeListContainer [role="slider"] > div:last-child > div:first-child > div:last-child {
+  align-self: flex-start;
+  text-align: left;
+}
+
+.CSSLoader_ThemeListContainer [role="slider"] > div:last-child > div:last-child > div:last-child {
+  align-self: flex-end;
+  text-align: center;
+  margin-right: -10px;
 }

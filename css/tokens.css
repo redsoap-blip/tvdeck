@@ -78,6 +78,7 @@
   --tvdeck-r-l: 22px;
   --tvdeck-r-xl: 28px;
   --tvdeck-r-pill: 999px;
+  --tvdeck-r-key: 10px;   /* virtuelle Tastatur: Tasten */
   --tvdeck-card-r: 12px;
 }
 

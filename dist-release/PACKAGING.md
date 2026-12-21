@@ -7,7 +7,7 @@ This file describes how to build and check the release archive. It does not desc
 The zip must contain a single top-level folder named `tvdeck`, not loose files:
 
 ```
-tvdeck-1.1.15.zip
+tvdeck-1.1.16.zip
 └── tvdeck/
     ├── theme.json
     ├── LICENSE
@@ -54,7 +54,7 @@ tvdeck/
 
 ## File name
 
-`tvdeck-1.1.15.zip` — theme name plus the `version` value from `theme.json`.
+`tvdeck-1.1.16.zip` — theme name plus the `version` value from `theme.json`.
 
 ## Must be included
 
@@ -86,7 +86,7 @@ Run from the parent directory of the theme, so the zip root is the folder itself
 
 ```
 cd "$HOME/homebrew/themes"      # <themes-dir>: the parent folder of tvdeck/
-zip -r tvdeck-1.1.15.zip tvdeck \
+zip -r tvdeck-1.1.16.zip tvdeck \
   -x "tvdeck/config_USER.json" \
   -x "tvdeck/README.md" \
   -x "tvdeck/README.en.md" \
@@ -102,7 +102,7 @@ zip -r tvdeck-1.1.15.zip tvdeck \
 Then verify the contents before release:
 
 ```
-unzip -l tvdeck-1.1.15.zip
+unzip -l tvdeck-1.1.16.zip
 ```
 
 The first path component of every entry must be `tvdeck/`.
@@ -117,7 +117,7 @@ CSS Loader installs themes under `~/homebrew/themes/<folder>`. Unzipping the arc
 
 ## Pre-release checklist (manual)
 
-- [ ] `theme.json` parses as JSON; `name` is `tvdeck`, `version` is `1.1.15`, `manifest_version` is `9`, `author` is `Honchane`, and `id` is unchanged.
+- [ ] `theme.json` parses as JSON; `name` is `tvdeck`, `version` is `1.1.16`, `manifest_version` is `9`, `author` is `Honchane`, and `id` is unchanged.
 - [ ] Every path in `inject` and every patch value path exists inside the zip.
 - [ ] `config_USER.json` is absent from the zip.
 - [ ] Zip has a single top-level `tvdeck/` folder and no sibling theme folder.
@@ -129,7 +129,8 @@ CSS Loader installs themes under `~/homebrew/themes/<folder>`. Unzipping the arc
 - [ ] Check `Hide friends playing` on and off on portrait cards.
 - [ ] Confirm default options match the README table.
 - [ ] Font check: `grep -rn font-family css/` returns nothing; no font file is present in the zip, so Decky's font plugin keeps control.
-- [ ] Home/Library cards always use the rounded, clipped, lifted style from `css/home-card-lift.css` (no switch).
+- [ ] `Home Card Lift` defaults to `Yes` and injects `css/home-card-lift.css` on `sp`; with `No` the lift styling is gone but rounded corners/clipping remain (from `css/home.css`, radius via `--tvdeck-card-r`) and Steam's default focus outline shows.
+- [ ] `Corner Size` defaults to `Standard`; `Rounder` and `Squarer` override `--tvdeck-r-xs/s/m/l/xl`, `--tvdeck-r-key` and `--tvdeck-card-r`, and no radius literals remain in controls.css, qam.css, keyboard.css or the collapsed main menu row.
 - [ ] `Play Caret Focus` defaults to `Yes` and injects `css/options/play-caret-focus.css`; with `No` the Play button's dropdown arrow falls back to tvdeck's white focus background.
 - [ ] `Tabular Numbers` defaults to `Yes` and injects `css/options/tabular-nums.css`; with `No` the clock, battery and download numbers keep proportional digits.
 - [ ] Check against the current Steam client on the test device; do not claim a specific Steam version in the README.

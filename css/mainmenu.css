@@ -188,7 +188,7 @@
   margin: 8px 0 8px 19px !important;
   padding: 0 5px !important;
   justify-content: flex-start !important;
-  border-radius: 10px;
+  border-radius: var(--tvdeck-r-s);
 }
 
 /* Übergang für die laufende Zeile – gilt in beiden Zuständen, damit auch

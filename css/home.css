@@ -16,16 +16,20 @@
 }
 
 /* ---- Spiele-Kacheln (Startseite + Bibliothek) -------------------------- */
-/* Karten-Geometrie und -Aussehen (圆角 / 裁剪 / 底色 / 描边 / 阴影 / 过渡)
-   liegen ausschließlich in css/home-card-lift.css (fester Bestandteil des Themes).
-   Hier bleibt nur tvdeck-eigene Dynamik: Ruhe-Transform,
-   Fokus-Skalierung und Parallax. Dadurch schreibt kein zweiter Ort mehr
-   border-radius auf denselben Container.
+/* 圆角与裁剪 stehen immer hier (Corner Size steuert --tvdeck-card-r);
+   das übrige Karten-Aussehen (玻璃底色 / 描边 / 阴影 / 过渡) liegt in
+   css/home-card-lift.css (über die Option „Home Card Lift“ eingebunden).
+   Hier bleibt zudem tvdeck-eigene Dynamik: Ruhe-Transform,
+   Fokus-Skalierung und Parallax.
    Klassen doppelt = höhere Spezifität ohne !important, damit die
    Parallax-Animation den Transform weiterhin steuern darf. */
 .BasicUI .appportrait_LibraryItemBox.appportrait_LibraryItemBox {
   filter: none;
   transform: perspective(900px) rotateX(0deg) rotateY(0deg) scale(1);
+  /* 封面几何始终生效（Corner Size 控制半径）；Home Card Lift 只叠加浮起外观 */
+  border-radius: var(--tvdeck-card-r) !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
 }
 
 .BasicUI .appportrait_LibraryItemBox.appportrait_LibraryItemBox.Focusable:focus,

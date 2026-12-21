@@ -305,7 +305,7 @@ button.gamepaddropdown_DropDownControlButton.DialogButton {
 }
 
 .DialogCheckbox {
-  border-radius: 7px !important;
+  border-radius: var(--tvdeck-r-xs) !important;
   background: var(--tvdeck-fill) !important;
   box-shadow: none !important;
 }

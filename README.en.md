@@ -38,17 +38,21 @@ The folder name must stay `tvdeck`: CSS Loader serves theme files by folder name
 | --- | --- | --- |
 | Focus Effect | Apple TV (Parallax) · Subtle · Off | Apple TV (Parallax) |
 | Background | Graphite · Black (OLED) · Aurora (tvOS 26) | Graphite |
+| Corner Size | Standard · Rounder · Squarer | Standard |
 | Footer | Steam Default · Minimal · Hidden | Steam Default |
 | Keyboard Styling | Yes · No | Yes |
 | Reduce Transparency | Yes · No | No |
 | Tabular Numbers | Yes · No | Yes |
 | Colors | Accent color, toggle color | `#0A84FF` / `#30D158` |
 | Hide friends playing | Yes · No | Yes |
+| Home Card Lift | Yes · No | Yes |
 | Play Caret Focus | Yes · No | Yes |
 
 ## Notes
 
-- The recent-games row is always docked at the bottom edge of the screen, the focused game's label always sits above the card row with the "Recent Games" header hidden, and cards always use rounded corners, clipping and lift (none of these have a switch).
+- The recent-games row is always docked at the bottom edge of the screen, and the focused game's label always sits above the card row with the "Recent Games" header hidden (neither has a switch).
+- Home and Library cover cards always keep rounded corners and clipping (radius set by `Corner Size`). `Home Card Lift` controls the lift styling layered on top (glass base, 1px top highlight, 1px inner contour, resting/focus shadow); with it off the cards keep the rounded clipping and show Steam's default focus outline. Focus scaling and gloss remain controlled by `Focus Effect`.
+- `Corner Size` scales the interface corner radii globally: `Standard` keeps the default radii, `Rounder` makes them rounder and `Squarer` makes them squarer; it affects buttons, panels, menus, toggles, keyboard keys, cover cards and other elements that use the radius variables.
 - The Steam menu and Quick Access are separate overlay windows and cannot blur the game behind them, so they use
   opaque glass.
 - The theme sets no font stacks; text keeps Steam's own fonts so font plugins stay in control.

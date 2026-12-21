@@ -38,17 +38,21 @@
 | --- | --- | --- |
 | Focus Effect（焦点效果） | Apple TV (Parallax) · Subtle · Off | Apple TV (Parallax) |
 | Background（背景） | Graphite · Black (OLED) · Aurora (tvOS 26) | Graphite |
+| Corner Size（圆角大小） | Standard · Rounder · Squarer | Standard |
 | Footer（底栏） | Steam Default · Minimal · Hidden | Steam Default |
 | Keyboard Styling（键盘样式） | Yes · No | Yes |
 | Reduce Transparency（减少透明） | Yes · No | No |
 | Tabular Numbers（数字等宽对齐） | Yes · No | Yes |
 | Colors（配色） | 强调色、开关色 | `#0A84FF` / `#30D158` |
 | Hide friends playing（隐藏好友动态） | Yes · No | Yes |
+| Home Card Lift（封面圆角裁剪与浮起） | Yes · No | Yes |
 | Play Caret Focus（开始游戏箭头聚焦高亮） | Yes · No | Yes |
 
 ## 说明
 
-- 最近游戏卡片行固定停靠在屏幕底部，当前聚焦游戏的标签固定显示在卡片上方并隐藏「Recent Games」页头；封面卡片固定使用圆角、裁剪与浮起效果（以上均无开关）。
+- 最近游戏卡片行固定停靠在屏幕底部，当前聚焦游戏的标签固定显示在卡片上方并隐藏「Recent Games」页头（均无开关）。
+- 封面卡片始终保留圆角与裁剪（半径由 `Corner Size` 控制）；`Home Card Lift` 控制其上叠加的浮起外观（玻璃底、顶棱高光、1px 描边、休止/聚焦阴影），关闭后只剩圆角裁剪并显示 Steam 默认聚焦描边；焦点缩放与光泽等仍由 `Focus Effect` 控制。
+- `Corner Size` 统一缩放界面圆角：`Standard` 为默认半径，`Rounder` 更圆，`Squarer` 更方；影响按钮、面板、菜单、开关、键盘按键、封面卡片等使用圆角变量的元素。
 - Steam 菜单与快捷访问是独立的覆盖窗口，无法模糊其后的游戏画面，因此使用不透明玻璃底色。
 - 主题不设置任何字体栈，文字沿用 Steam 自身字体，把字体控制权留给字体插件。
 - 非官方粉丝主题，与 Apple、Valve 无关联。
