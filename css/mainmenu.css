@@ -56,7 +56,14 @@
   width: 100% !important;
   background: transparent !important;
   border: none !important;
+  border-radius: var(--tvdeck-r-m) !important;
   overflow: visible !important;
+}
+
+/* 行容器自带 overflow:hidden 且圆角为 0；聚焦项放大后会超出容器，
+   直角裁剪掉菜单项自身的圆角（灰色高亮变方角）。让容器圆角与菜单项一致。 */
+.mainmenu_Menu.mainmenu_Collapsed > div:has(> [role="menuitem"]) {
+  border-radius: var(--tvdeck-r-s) !important;
 }
 
 .mainmenu_ItemOuter {

@@ -679,3 +679,30 @@ button.gamepaddialog_Button.DialogButton:has(.fp-font-row),
 button.gamepaddialog_Button.DialogButton:enabled:has(.fp-font-row) {
   border-radius: var(--tvdeck-r-l) !important;
 }
+
+/* --------------------------------------------------------------------------
+   头像与好友悬浮资料弹窗（与 tvdeck Home Bundle 同步）
+   -------------------------------------------------------------------------- */
+
+/* Steam 好友头像默认是直角，统一成圆形（含 QAM / 列表 / 详情页）；
+   好友区 / QAM / 动态流 / 弹窗里用更具体的选择器覆盖成 r-s / r-m 圆角 */
+img.avatar {
+  border-radius: 50% !important;
+}
+
+/* 好友悬浮资料弹窗（portal 渲染在页面根下，QAM 与主窗口都会出现）：
+   头像圆角；容器同半径圆角让容器阴影跟随圆角走；img 自带的 box-shadow 去掉
+   （圆角裁剪 + img 阴影叠加时会在头像右侧多出一条重复头像图像的阴影条），容器阴影保留 */
+.miniProfileHover img.avatar,
+.miniProfileHoverInner img.avatar {
+  border-radius: var(--tvdeck-r-m) !important;
+  box-shadow: none !important;
+}
+
+.miniProfileHoverInner .avatarHolder {
+  border-radius: var(--tvdeck-r-m) !important;
+}
+
+.miniProfileHoverInner {
+  border-radius: var(--tvdeck-r-l) !important;
+}

@@ -166,7 +166,6 @@
 .BasicUI .appactivityday_Event,
 .apppartnereventspage_PartnerEvent,
 .BasicUI .spotlightgameplaysummary_SummaryCarouselContainer,
-.appdetailsachievementssection_AchievementCarouselItem,
 .appdetailsdlcsection_Item,
 .appdetailsdlcsection_Remainder,
 .BasicUI .appdetailscommunityfeed_CommunityItem,
@@ -174,6 +173,13 @@
 .recentlycompleted_RecentlyCompletedItem {
   border-radius: var(--tvdeck-r-m) !important;
   overflow: hidden;
+}
+
+/* 成就轮播卡片只圆角、不加 overflow:hidden —— 右侧轮播里的小成就卡是 flex 子项，
+   overflow 非 visible 会把自动最小宽度变成 0，37 个成就图标会被挤扁成细条；
+   卡片本身透明底、图标已单独圆角，不需要裁剪 */
+.appdetailsachievementssection_AchievementCarouselItem {
+  border-radius: var(--tvdeck-r-m) !important;
 }
 
 .spotlightgameplaysummary_SummaryScreenshot,
@@ -196,4 +202,70 @@
 .BasicUI .basicappdetailssectionstyler_DeckVerifiedFeedbackConfirmationContainer {
   background: var(--tvdeck-fill-3);
   border-radius: var(--tvdeck-r-l);
+}
+
+/* ---- 游戏详情页：补充圆角（与 tvdeck Home Bundle 同步） ------------------ */
+
+/* 游戏信息页：SteamOS / Deck Verified 兼容性区块的「详情」按钮 */
+.appdetailsgameinfopanel_Details {
+  border-radius: var(--tvdeck-r-s) !important;
+}
+
+/* 游戏信息页左侧竖版封面（BoxArt，约 145×217）：容器与图片都圆角（不加 overflow:hidden，避免布局收缩） */
+.appdetailsgameinfopanel_BoxArt,
+.appdetailsgameinfopanel_BoxArt img {
+  border-radius: var(--tvdeck-r-m) !important;
+}
+
+/* 成就列表图标（74px）与「我的评测」推荐/不推荐图标（44px）。
+   注意：不要给 CarouselIcon 加 overflow:hidden，轮播图标是 flex 子项会被压扁 */
+.appdetailsachievementssection_CarouselIcon,
+.appdetailsachievementssection_CarouselIcon img {
+  border-radius: var(--tvdeck-r-m) !important;
+}
+
+.appdetailsreviewsection_ReviewIcon {
+  border-radius: var(--tvdeck-r-s) !important;
+}
+
+/* 活动动态里的分享截图缩略图（appactivityday）：外框与图片容器都裁圆角 */
+.appactivityday_CarouselThumb,
+.appactivityday_ImageWrapper {
+  border-radius: var(--tvdeck-r-s) !important;
+  overflow: hidden;
+}
+
+/* 游戏详情页：好友区（正在玩 / 最近玩过）与头像 */
+.appdetailsfriendssection_FriendsSectionPlayingNow,
+.appdetailsfriendssection_RecentlyPlayedFriends,
+.appdetailsfriendssection_FriendsContainer,
+.appdetailsfriendssection_FriendsPlayingHalfSection,
+.appdetailsfriendssection_PlayingNowBody {
+  border-radius: var(--tvdeck-r-m) !important;
+  overflow: hidden;
+}
+
+._gFV3re5o_GamepadFriendSectionItem,
+.appdetailsfriendssection_AvatarAndLabel {
+  border-radius: var(--tvdeck-r-m) !important;
+  overflow: hidden;
+}
+
+/* 游戏详情页好友区：头像用 r-s（与好友卡片 16px/52px 的比例接近），
+   不用 r-m——头像仅 36px，16px 半径占 44% 看起来仍是圆的 */
+._gFV3re5o_GamepadFriendSectionItem img.avatar,
+.appdetailsfriendssection_AvatarAndLabel img.avatar {
+  border-radius: var(--tvdeck-r-s) !important;
+}
+
+/* 好友「最近玩过」折叠网格末尾的 +N 方块：与同排头像同圆角 */
+._gFV3re5o_Remainder {
+  border-radius: var(--tvdeck-r-s) !important;
+}
+
+/* 动态流（游戏活动页「活动」标签）：发帖人/评论者头像也用 r-s 圆角，与好友区/列表一致，
+   覆盖全局 img.avatar 的 50% 圆形；右侧竖条状态指示保持 Steam 原样 */
+.appactivityday_AppActivityDay img.avatar,
+.appactivityday_EventActorAvatar img.avatar {
+  border-radius: var(--tvdeck-r-s) !important;
 }

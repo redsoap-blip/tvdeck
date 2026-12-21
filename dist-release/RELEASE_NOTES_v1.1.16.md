@@ -7,6 +7,17 @@
 - **Home Card Lift** option (checkbox, default `Yes`). `css/home-card-lift.css` is no longer part of the base inject; the `Yes` value injects it on `sp`. Turning it off keeps the cover tile rounding/clipping (still driven by `Corner Size`) and restores Steam's default focus outline instead of the lifted glass look.
 - **Corner Size** option (slider, default `Standard`): `Squarer` → `Standard` → `Rounder`. It overrides `--tvdeck-r-xs/s/m/l/xl/card-r/key` (Standard 8/12/16/22/28/12/10; Rounder 12/16/22/28/36/16/14; Squarer 4/6/10/14/18/6/6).
 
+### Rounded-corner fixes (ported from tvdeck Home Bundle 1.3.0)
+
+- **Friend avatars unified**: all `img.avatar` default to circles; the game details friend section, Quick Access friend list and activity feed avatars use `--tvdeck-r-s`, the friend hover popup avatar uses `--tvdeck-r-m`.
+- **Game details friend section**: friend cards/containers get `--tvdeck-r-m` with clipping; the `+N` remainder tile in the "friends recently played" grid gets `--tvdeck-r-s`.
+- **Friend hover popup**: popup panel `--tvdeck-r-l`; avatar and `avatarHolder` `--tvdeck-r-m`; the image's own box-shadow is removed (rounded clipping + image shadow could leave a repeated-image strip beside the avatar).
+- **Activity feed**: shared-screenshot thumbnails (`appactivityday_CarouselThumb` / `ImageWrapper`) get `--tvdeck-r-s` with clipping.
+- **Achievements / reviews / box art**: achievement icons (`CarouselIcon`) and the game info portrait box art get `--tvdeck-r-m`; the review recommendation icon gets `--tvdeck-r-s`; the "Details" button gets `--tvdeck-r-s`.
+- **Achievement carousel fix**: `AchievementCarouselItem` no longer gets `overflow: hidden` (small achievement cards are flex items and were squeezed into thin strips); it now only carries the corner radius.
+- **Main menu**: the menu row container now carries the same corner radius as the menu item (`--tvdeck-r-m`, collapsed `--tvdeck-r-s`), so the focused highlight keeps its rounded corners instead of being clipped square.
+
+
 ### Changed
 
 - **Focus Effect**, **Background**, **Footer** and **Corner Size** are now sliders instead of dropdowns (CSS Loader `type: "slider"`), with reordered value keys: Focus Effect `Off` → `Subtle` → `Apple TV (Parallax)`; Footer `Steam Default` → `Minimal` → `Hidden`. Keys themselves are unchanged, so existing `config_USER.json` values keep working.
@@ -22,6 +33,7 @@
 
 - `theme.json` (version bump to 1.1.16)
 - `css/controls.css`
+- `css/game.css`
 - `css/home-card-lift.css`
 - `css/home.css`
 - `css/keyboard.css`
