@@ -698,15 +698,23 @@ img.avatar {
   border-radius: 50% !important;
 }
 
-/* 顶栏与主菜单的当前用户头像：与其他头像统一为 r-s 圆角（覆盖全局 50% 圆形） */
-.header_CurrentUserAvatar,
-.header_CurrentUserAvatar img,
+/* 顶栏与主菜单的当前用户头像：只给头像图片加 r-s 圆角（覆盖全局 50% 圆形）。
+   不要给外层容器加 overflow:hidden —— Steam 的头像框 avatarFrame 是位于
+   avatarHolder 内、超出 32px 头像盒子的兄弟层，容器裁剪会让头像框整体消失。 */
+/* 只命中头像图片本身（img.avatar），不要用 `img` 泛匹配：
+   头像框图片（avatarFrame 内的 img）也是容器里的 img，给它加圆角会把框的边角裁掉。 */
 .header_CurrentUserAvatar img.avatar,
-.mainmenu_CurrentUserAvatar,
-.mainmenu_CurrentUserAvatar img,
 .mainmenu_CurrentUserAvatar img.avatar {
   border-radius: var(--tvdeck-r-s) !important;
-  overflow: hidden;
+}
+
+/* 佩戴 Steam 头像框时，头像图片保持方角贴合头像框内沿；
+   否则圆角会在方框四角露出黑角（未佩戴头像框的头像仍保持 r-s 圆角）。
+   覆盖两种框结构：通用 avatarFrame 容器，以及好友悬浮资料弹窗里
+   直接作为 avatarHolder 子元素的 miniprofile_Frame 图片。 */
+.avatarHolder:has(.avatarFrame) img.avatar,
+.avatarHolder:has(.miniprofile_Frame) img.avatar {
+  border-radius: 0 !important;
 }
 
 /* 好友悬浮资料弹窗（portal 渲染在页面根下，QAM 与主窗口都会出现）：
