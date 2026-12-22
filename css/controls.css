@@ -101,6 +101,24 @@ button.gamepaddropdown_DropDownControlButton.DialogButton {
     box-shadow var(--tvdeck-dur) var(--tvdeck-ease);
 }
 
+/* 连续列表（设置页“减少以下游戏的新闻显示量”等）：行紧贴无间隙，
+   逐行圆角会在行间露出缺口；整组只圆最外圈。 */
+.homesettings_AppPriorityList > div > .gamepaddialog_Field {
+  border-radius: 0;
+}
+
+.homesettings_AppPriorityList > div:first-child > .gamepaddialog_Field {
+  border-radius: var(--tvdeck-r-s) var(--tvdeck-r-s) 0 0;
+}
+
+.homesettings_AppPriorityList > div:last-child > .gamepaddialog_Field {
+  border-radius: 0 0 var(--tvdeck-r-s) var(--tvdeck-r-s);
+}
+
+.homesettings_AppPriorityList > div:only-child > .gamepaddialog_Field {
+  border-radius: var(--tvdeck-r-s);
+}
+
 .gamepaddialog_FieldLabel {
   color: var(--tvdeck-label);
   font-weight: 500;
@@ -696,6 +714,11 @@ button.gamepaddialog_Button.DialogButton:enabled:has(.fp-font-row) {
    好友区 / QAM / 动态流 / 弹窗里用更具体的选择器覆盖成 r-s / r-m 圆角 */
 img.avatar {
   border-radius: 50% !important;
+}
+
+/* 设置 → 家庭 → 家庭成员：72px 大头像与好友悬浮弹窗同比例，用 r-m 圆角 */
+.familysharedcomponents_FamilyMemberRow img.avatar {
+  border-radius: var(--tvdeck-r-m) !important;
 }
 
 /* 顶栏与主菜单的当前用户头像：只给头像图片加 r-s 圆角（覆盖全局 50% 圆形）。
