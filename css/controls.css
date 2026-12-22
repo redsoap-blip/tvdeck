@@ -475,6 +475,14 @@ button.gamepaddropdown_DropDownControlButton.DialogButton {
   margin-bottom: calc(var(--tvdeck-label-gap) * 1.5);
 }
 
+/* 电源等模态上下文菜单：18px 面板内边距 + 标题下边距使 10 项菜单总高约 563px，
+   超过 header(40px) 与 footer(42px) 之间的 541px 可用高度；容器垂直居中时
+   上下各溢出约 11px，底部被裁。把这类模态的顶部起点上移 40px（落到 0），
+   内容整体上移约 20px，底部收进 footer 上方并留出约 9px 余量。 */
+.gamepaddialog_ModalPosition:has(> .gamepadcontextmenu_BasicContextMenuModal) {
+  top: max(0px, calc(var(--basicui-header-height, 0px) - 40px));
+}
+
 /* --------------------------------------------------------------------------
    Dialoge / Modale Fenster – tvOS-Alert
    -------------------------------------------------------------------------- */

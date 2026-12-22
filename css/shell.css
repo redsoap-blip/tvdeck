@@ -41,10 +41,7 @@
   letter-spacing: -0.01em;
 }
 
-.header_CurrentUserAvatar,
-.header_CurrentUserAvatar img {
-  border-radius: 50%;
-  overflow: hidden;
+.header_CurrentUserAvatar {
   /* 焦点胶囊宽度由内容撑开：头像项 = 头像 32px + 外壳左右 padding 各 10px。
      实测 Steam 原生还给头像外壳加了 margin-right: 10px（留给语音状态条
      InVoiceChat::after / avatarStatus 的右侧溢出区），于是胶囊变成

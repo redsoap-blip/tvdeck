@@ -39,11 +39,6 @@
   overflow: clip;
 }
 
-/* Eingeklappt (im Spiel, wenn die rechte Spalte den Fokus hat) */
-.mainmenu_Menu.mainmenu_Collapsed {
-  padding: 10px 0;
-}
-
 /* Steams Schatten-Leiste unten ausblenden */
 .mainmenu_Menu > .mainmenu_FooterBoxShadow {
   display: none !important;
@@ -64,10 +59,6 @@
    直角裁剪掉菜单项自身的圆角（灰色高亮变方角）。让容器圆角与菜单项一致。 */
 .mainmenu_Menu.mainmenu_Collapsed > div:has(> [role="menuitem"]) {
   border-radius: var(--tvdeck-r-s) !important;
-}
-
-.mainmenu_ItemOuter {
-  width: 100% !important;
 }
 
 .mainmenu_Menu > div:has(> [role="menuitem"])::after {
@@ -213,12 +204,7 @@
     border-radius 0.32s ease-in-out !important;
 }
 
-/* Profilbild und laufende Spiele */
-.mainmenu_CurrentUserAvatar,
-.mainmenu_CurrentUserAvatar img {
-  border-radius: 50% !important;
-  overflow: hidden;
-}
+/* 当前用户头像的圆角统一在 controls.css 维护（--tvdeck-r-s），这里不再重复声明 */
 
 /* Icon-Platzhalter: Steams direkter Bild-Wrapper zeichnet rgb(14,20,27).
    Das img ist 24px groß und gerundet; an den vier Ecken legt sein Radius

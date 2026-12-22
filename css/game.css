@@ -182,6 +182,12 @@
   border-radius: var(--tvdeck-r-m) !important;
 }
 
+/* 聚焦展开的成就卡：Steam 原生写死 width: 50%，短文案时右侧大片留白；
+   改为按内容自适应（保留原生 max-width: 50%，长描述仍会换行/截断）。 */
+.appdetailsachievementssection_AchievementCarouselItem.appdetailsachievementssection_Detailed {
+  width: fit-content !important;
+}
+
 .spotlightgameplaysummary_SummaryScreenshot,
 .spotlightgameplaysummary_SummaryScreenshot > img:first-child,
 .appdetailsscreenshotssection_Thumbnail,

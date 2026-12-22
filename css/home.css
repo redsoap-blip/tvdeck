@@ -225,11 +225,7 @@
 .gamepadhomerecentgames_RecentGamesInnerContainer .basicgamecarousel_CarouselGameLabelWrapper {
   position: relative;
   z-index: var(--tvdeck-label-z);
-}
-
-/* Zusätzlicher Abstand zwischen Kachel und Spielname: der Label-Wrapper wird
-   um --tvdeck-label-gap nach unten verschoben. */
-.gamepadhomerecentgames_RecentGamesInnerContainer .basicgamecarousel_CarouselGameLabelWrapper {
+  /* 标签整体下移 --tvdeck-label-gap，与卡片保持间距 */
   transform: translateY(var(--tvdeck-label-gap));
 }
 
