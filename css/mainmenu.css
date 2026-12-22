@@ -218,10 +218,13 @@
   border-radius: 7px;
 }
 
+/* 运行中游戏下方的分隔线：原生 width:90% + margin auto，只改 margin 会
+   左空 24px、右侧溢出贴边（左缺右满）；宽度改为 100% - 48px 保持左右对称 */
 .mainmenu_RunnningAppSeparator {
-  height: 1px;
-  margin: 8px 24px;
-  background: var(--tvdeck-separator);
+  width: calc(100% - 48px) !important;
+  height: 1px !important;
+  margin: 8px 24px !important;
+  background: var(--tvdeck-separator) !important;
   border: none;
 }
 
