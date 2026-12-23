@@ -26,8 +26,9 @@ Shots taken at 3840×2160 with default options on a 16:9 setup. They live in the
 - Recent-games row docked to the bottom edge of the screen while keeping the artwork full-bleed (always on, no switch).
 - Focused game label above the card row with the "Recent Games" header hidden (always on, no switch).
 - Rounded, clipped and lifted Home/Library cards (always on, no switch).
-- Optional **Play Caret Focus** mode, on by default, that gives the Play button's dropdown arrow a solid dark block while focused, so the two halves of the button stay distinguishable.
 - Optional switch to hide friend avatars on game cards ("Hide friends playing").
+- Play button and its dropdown arrow are rendered as two separate buttons (12px gap; arrow keeps its native 24×48 strip with rounded corners), each focusing independently.
+- Style sliders for the context menu panel (`Context Menu Style`), Main/QAM panels (`Main/QAM Panel Style`) and the context menu background dim/blur (`Context Menu Background`).
 - Optional switch for tabular figures, so clock, battery and download numbers stop shifting.
 - Custom styling for the Main Menu, Quick Access, notifications/toasts, keyboard and settings screens.
 - Selectable background (Graphite, OLED black, Aurora gradient) and footer style.
@@ -43,7 +44,7 @@ Shots taken at 3840×2160 with default options on a 16:9 setup. They live in the
 ## Installation
 
 1. Install **Decky Loader** and then the **CSS Loader** plugin from Decky's plugin store.
-2. Download the release archive (`tvdeck-1.1.21.zip`) and extract it so that the folder is named `tvdeck`.
+2. Download the release archive (`tvdeck-1.1.22.zip`) and extract it so that the folder is named `tvdeck`.
    The archive is an install-only package (`theme.json`, `LICENSE`, `css/`); it contains no README or screenshots.
 3. Copy that folder to `~/homebrew/themes/tvdeck`.
    The final path should be `~/homebrew/themes/tvdeck/theme.json`.
@@ -65,8 +66,10 @@ Keep the extracted folder named `tvdeck`, because theme assets are served by fol
 | Tabular Numbers | Yes · No | Yes | Gives clock, battery and download numbers equal-width digits so they stop shifting. |
 | Colors | Accent Color · Toggle Color (colour pickers) | `#0A84FF` / `#30D158` | Sets the accent colour and the switch/toggle colour via CSS variables. |
 | Hide friends playing | Yes · No | Yes | Hides the friend-avatar bar on portrait game cards (recent games, library grid, game details and similar). |
-| Play Caret Focus | Yes · No | Yes | On the game detail page, turns the dropdown arrow segment of the "Play" button into a solid `#0e141b` block with a white triangle while it is focused, so it reads as clearly different from focusing the Play label. With `No`, the arrow segment stays on tvdeck's white focus background and is hard to tell apart from the label. |
 | Home Card Lift | Yes · No | Yes | Adds the lift styling to Home and Library cover cards (glass base, 1px top highlight, 1px inner contour, resting and focus shadows). Rounded corners and clipping always stay on the cards (radius set by `Corner Size`); with `No`, the lift styling is removed and Steam's default focus outline shows. Focus scaling and gloss remain controlled by `Focus Effect`. |
+| Context Menu Style | Native · tvdeck · Highlight | tvdeck | Controls the context-menu panel surface. `Native` uses Steam's opaque `rgb(35,38,46)` without panel blur; `tvdeck` keeps the frosted glass panel (`rgba(34,34,38,.74)` + `blur(34px) saturate(185%)`); `Highlight` uses a slightly lighter glass with a stronger top edge highlight. |
+| Main/QAM Panel Style | tvdeck · Frosted · Gradient · Edgelit · Slate | tvdeck | Controls the Main Menu, in-game navigation/App columns and QAM panel surface. `tvdeck` keeps the original sheen over `rgb(28,28,31)`; `Frosted` uses `rgba(52,52,58,.62)` + blur; `Gradient` uses a dark vertical gradient + blur; `Edgelit` uses an opaque vertical gradient with a strong top highlight; `Slate` uses translucent blue-grey with a subtle sheen. |
+| Context Menu Background | No Scrim · Native · Blur | Blur | Controls the full-screen modal backdrop behind context menus. `No Scrim` removes dim and blur; `Native` restores Steam's `rgba(0,0,0,.85)` + `blur(3px)`; `Blur` applies the theme's `rgba(0,0,0,.52)` + `blur(26px) saturate(140%)`. |
 
 The recent-games row is always docked at the bottom, and the focused game's label always sits above the card row with the "Recent Games" header hidden; neither has a switch. Home/Library cards always keep rounded corners and clipping; `Home Card Lift` toggles the lift styling layered on top.
 
@@ -74,7 +77,7 @@ The recent-games row is always docked at the bottom, and the focused game's labe
 
 tvdeck is derived from [**tvOS Deck**](https://github.com/zoyekerako/tvos-deck) by **K€YOZ** (upstream version 1.1.0). The main differences in this build:
 
-| Area | tvOS Deck (upstream) | tvdeck 1.1.21 |
+| Area | tvOS Deck (upstream) | tvdeck 1.1.22 |
 | --- | --- | --- |
 | Option labels | Partly Chinese (`跟随系统字体`, `隐藏好友正在游玩`) | All labels in English |
 | Font control | Bundled SF Pro / Inter | No font stacks; text keeps Steam's fonts |
@@ -83,13 +86,12 @@ tvdeck is derived from [**tvOS Deck**](https://github.com/zoyekerako/tvos-deck) 
 | Titles Above Cards | Not available | New fixed above-card label mode (no switch) |
 | Home Card Lift | Not available | New optional lift styling on top of always-on rounded/clipped cards, on by default |
 | Corner Size | Not available | New optional corner-radius scale (Standard / Rounder / Squarer) |
-| Play Caret Focus | Not available | New optional play-caret highlight, on by default |
 | Fullscreen recent background | Optional switch | Removed |
 | Tabular figures | Not available | New optional switch, on by default |
 | Home layout | Tabbed content hidden via `no-home-tabs.css` | Same rule, kept intentionally |
 | Friend avatar toggle | Present under a Chinese label, default Yes | Present as "Hide friends playing", default Yes |
 | Label spacing | — | Extra offset between card and game label, used by the bottom-docked mode |
-| Version / author | 1.1.0, K€YOZ | 1.1.21, Honchane |
+| Version / author | 1.1.0, K€YOZ | 1.1.22, Honchane |
 
 The rest of the styling, including most CSS rules and token values, comes from upstream. See the licence section below.
 

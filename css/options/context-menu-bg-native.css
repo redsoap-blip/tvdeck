@@ -1,0 +1,6 @@
+/* Context Menu Background · Native：恢复 Steam 原生遮罩与轻模糊 */
+html .gamepadui_GamepadDialogOverlay .ModalOverlayBackground {
+  background: rgba(0, 0, 0, 0.85) !important;
+  backdrop-filter: blur(3px) !important;
+  -webkit-backdrop-filter: blur(3px) !important;
+}

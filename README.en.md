@@ -46,7 +46,9 @@ The folder name must stay `tvdeck`: CSS Loader serves theme files by folder name
 | Colors | Accent color, toggle color | `#0A84FF` / `#30D158` |
 | Hide friends playing | Yes · No | Yes |
 | Home Card Lift | Yes · No | Yes |
-| Play Caret Focus | Yes · No | Yes |
+| Context Menu Style | Native · tvdeck · Highlight | tvdeck |
+| Main/QAM Panel Style | tvdeck · Frosted · Gradient · Edgelit · Slate | tvdeck |
+| Context Menu Background | No Scrim · Native · Blur | Blur |
 
 ## Notes
 

@@ -1,0 +1,9 @@
+/* Main/QAM Panel Style · Frosted：中性灰半透明玻璃 + 强模糊 */
+.mainmenu_Menu,
+.quickaccessmenu_QuickAccessMenu,
+._xfZ18oWU_NavigationColumn,
+._xfZ18oWU_AppColumn,
+._xfZ18oWU_AppColumn._xfZ18oWU_FocusedColumn {
+  background: rgba(52, 52, 58, 0.62) !important;
+  backdrop-filter: blur(34px) saturate(185%) !important;
+}

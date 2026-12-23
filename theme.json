@@ -1,6 +1,6 @@
 {
   "name": "tvdeck",
-  "version": "1.1.21",
+  "version": "1.1.22",
   "manifest_version": 9,
   "tabs": {
     "all": [
@@ -203,18 +203,6 @@
         "No": {}
       }
     },
-    "Play Caret Focus": {
-      "type": "checkbox",
-      "default": "Yes",
-      "values": {
-        "Yes": {
-          "css/options/play-caret-focus.css": [
-            "sp"
-          ]
-        },
-        "No": {}
-      }
-    },
     "Home Card Lift": {
       "type": "checkbox",
       "default": "Yes",
@@ -278,6 +266,83 @@
             "14px"
           ]
         }
+      }
+    },
+    "Context Menu Style": {
+      "type": "slider",
+      "default": "tvdeck",
+      "values": {
+        "Native": {
+          "css/options/context-menu-native.css": [
+            "sp",
+            "menu",
+            "qam"
+          ]
+        },
+        "tvdeck": {},
+        "Highlight": {
+          "css/options/context-menu-highlight.css": [
+            "sp",
+            "menu",
+            "qam"
+          ]
+        }
+      }
+    },
+    "Main/QAM Panel Style": {
+      "type": "slider",
+      "default": "tvdeck",
+      "values": {
+        "tvdeck": {},
+        "Frosted": {
+          "css/options/panel-frosted-glass.css": [
+            "sp",
+            "menu",
+            "qam"
+          ]
+        },
+        "Gradient": {
+          "css/options/panel-dark-gradient.css": [
+            "sp",
+            "menu",
+            "qam"
+          ]
+        },
+        "Edgelit": {
+          "css/options/panel-edge-lit.css": [
+            "sp",
+            "menu",
+            "qam"
+          ]
+        },
+        "Slate": {
+          "css/options/panel-translucent-slate.css": [
+            "sp",
+            "menu",
+            "qam"
+          ]
+        }
+      }
+    },
+    "Context Menu Background": {
+      "type": "slider",
+      "default": "Blur",
+      "values": {
+        "No Scrim": {
+          "css/options/context-menu-bg-no-scrim.css": [
+            "sp",
+            "menu",
+            "qam"
+          ]
+        },
+        "Native": {
+          "css/options/context-menu-bg-native.css": [
+            "sp",
+            "menu",
+            "qam"
+          ]
+        },
+        "Blur": {}
       }
     }
   },

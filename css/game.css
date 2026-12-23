@@ -51,36 +51,41 @@
 }
 
 /* ---- „Spielen“-Button --------------------------------------------------- */
+/* 外层只做布局：透明、不裁剪，让「开始游戏」胶囊与右侧箭头按钮各自成块 */
 .BasicUI .basicappdetailssectionstyler_AppActionButton {
-  border-radius: var(--tvdeck-r-pill);
-  background: rgba(255, 255, 255, 0.24) !important;
-  overflow: hidden;
-  transition: transform var(--tvdeck-dur) var(--tvdeck-spring), box-shadow var(--tvdeck-dur) var(--tvdeck-ease),
-    background-color 0.15s ease;
+  gap: 12px;
+  border-radius: 0;
+  background: transparent !important;
+  overflow: visible;
 }
 
-.BasicUI .basicappdetailssectionstyler_AppActionButton:focus-within,
-.BasicUI .basicappdetailssectionstyler_AppActionButton:has(.gpfocus) {
-  background: var(--tvdeck-focus-bg) !important;
-  transform: scale(var(--tvdeck-focus-scale));
-  box-shadow: var(--tvdeck-focus-shadow);
-}
-
+/* 两个子按钮各自是独立胶囊：未聚焦半透明白底，聚焦白底 + 深色内容 */
 .BasicUI .appactionbutton_ButtonChild,
 .BasicUI .appactionbutton_Green .appactionbutton_ButtonChild,
 .BasicUI .appactionbutton_Green .appactionbutton_ButtonChild:hover {
-  background: transparent !important;
+  border-radius: var(--tvdeck-r-pill);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.24) !important;
   color: var(--tvdeck-label) !important;
+  transition: transform var(--tvdeck-dur) var(--tvdeck-spring), box-shadow var(--tvdeck-dur) var(--tvdeck-ease),
+    background-color 0.15s ease;
 }
 
 .BasicUI .appactionbutton_ButtonChild.Focusable:focus,
 .BasicUI .appactionbutton_ButtonChild.gpfocus,
 .BasicUI .appactionbutton_Green .appactionbutton_ButtonChild.Focusable:focus,
-.BasicUI .appactionbutton_Green .appactionbutton_ButtonChild.gpfocus,
-.BasicUI .basicappdetailssectionstyler_AppActionButton:focus-within .appactionbutton_ButtonChild,
-.BasicUI .basicappdetailssectionstyler_AppActionButton:has(.gpfocus) .appactionbutton_ButtonChild {
+.BasicUI .appactionbutton_Green .appactionbutton_ButtonChild.gpfocus {
   background: var(--tvdeck-focus-bg) !important;
   color: var(--tvdeck-focus-fg) !important;
+  transform: scale(var(--tvdeck-focus-scale));
+  box-shadow: var(--tvdeck-focus-shadow);
+}
+
+/* 下拉箭头独立成窄条按钮：尺寸/内边距沿用 Steam 原生（24×48 竖向一条），
+   只补圆角（--tvdeck-r-s），与「开始游戏」胶囊同款圆角与聚焦逻辑
+   （未聚焦半透明、聚焦白底深色三角）。 */
+.BasicUI .appactionbutton_ButtonChild.appactionbutton_StreamingSelector {
+  border-radius: var(--tvdeck-r-s);
 }
 
 .BasicUI .appactionbutton_ButtonChild .appactionbutton_ButtonText {
