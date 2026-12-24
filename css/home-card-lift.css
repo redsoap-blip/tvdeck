@@ -1,29 +1,21 @@
 /* Home Card Lift · Startseite/Bibliothek 封面卡片（浮起外观）
-   由独立主题 "home card lift 1.0.2 / css/c3-home.css" 并入，视觉值与其一致；
+   由独立主题 "home card lift 1.0.2 / css/c3-home.css" 并入；
    变量取值见 tokens.css（阴影与曲线同值）。
-   圆角与裁剪始终在 home.css（Corner Size 控制半径）；本文件只负责玻璃底、
-   顶棱高光、1px 描边、休止/聚焦阴影与聚焦提亮。 */
+   圆角与裁剪、去四边描边在 home.css（Corner Size 控制半径）；
+   本文件只负责玻璃底、休止/聚焦阴影与聚焦提亮。 */
 
 .BasicUI .appportrait_LibraryItemBox.appportrait_LibraryItemBox {
   /* 玻璃底：图片未铺满或加载中时露出，不参与图片区的视觉 */
   background-color: rgba(28, 28, 31, 0.86) !important;
-  /* 顶棱高光：画在边框上，不会被封面图盖住 */
-  border-top: 1px solid rgba(255, 255, 255, 0.16) !important;
-  /* 1px 圆角描边：outline 不占布局，也不受 overflow 裁剪 */
-  outline: 1px solid rgba(255, 255, 255, 0.08) !important;
-  outline-offset: -1px !important;
   box-shadow: var(--tvdeck-card-rest-shadow) !important;
   transition:
     transform var(--tvdeck-dur) var(--tvdeck-spring),
     filter 0.18s ease,
-    box-shadow var(--tvdeck-dur) var(--tvdeck-ease),
-    border-color 0.18s ease !important;
+    box-shadow var(--tvdeck-dur) var(--tvdeck-ease) !important;
 }
 
 .BasicUI .appportrait_LibraryItemBox.appportrait_LibraryItemBox.Focusable:focus,
 .BasicUI .appportrait_LibraryItemBox.appportrait_LibraryItemBox.gpfocus {
-  border-top-color: rgba(255, 255, 255, 0.34) !important;
-  outline-color: rgba(255, 255, 255, 0.2) !important;
   filter: brightness(1.07) saturate(1.04) !important;
   box-shadow: var(--tvdeck-card-shadow) !important;
 }

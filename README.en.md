@@ -51,7 +51,7 @@ The folder name must stay `tvdeck`: CSS Loader serves theme files by folder name
 ## Notes
 
 - The recent-games row is always docked at the bottom edge of the screen, and the focused game's label always sits above the card row with the "Recent Games" header hidden (neither has a switch).
-- Home and Library cover cards always keep rounded corners and clipping (radius set by `Corner Size`). `Home Card Lift` controls the lift styling layered on top (glass base, 1px top highlight, 1px inner contour, resting/focus shadow); with it off the cards keep the rounded clipping and show Steam's default focus outline. Focus scaling and gloss remain controlled by `Focus Effect`.
+- Home and Library cover cards always keep rounded corners and clipping (radius set by `Corner Size`), with bright border outlines removed (including Steam's default focus outline, whether or not Card Lift is enabled). `Home Card Lift` only adds the lift styling on top (glass base, resting/focus shadow and focus brightness); turning it off only removes that lift styling. Focus scaling and gloss remain controlled by `Focus Effect`.
 - `Corner Size` scales the interface corner radii globally: `Standard` keeps the default radii, `Rounder` makes them rounder and `Squarer` makes them squarer; it affects buttons, panels, menus, toggles, keyboard keys, cover cards and other elements that use the radius variables.
 - The Steam menu and Quick Access are separate overlay windows and cannot blur the game behind them, so they use
   opaque glass.

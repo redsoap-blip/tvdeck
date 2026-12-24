@@ -30,6 +30,9 @@
   border-radius: var(--tvdeck-card-r) !important;
   overflow: hidden !important;
   box-sizing: border-box !important;
+  /* 去掉四边亮光，同时压住 Steam 原生聚焦的 2px 白框 */
+  border: 0 !important;
+  outline: none !important;
 }
 
 .BasicUI .appportrait_LibraryItemBox.appportrait_LibraryItemBox.Focusable:focus,
