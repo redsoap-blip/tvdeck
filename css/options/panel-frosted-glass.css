@@ -1,9 +1,10 @@
-/* Main/QAM Panel Style · Frosted：中性灰半透明玻璃 + 强模糊 */
+/* Main/QAM Panel Style · Frosted：中性灰半透明面板
+   主菜单/QAM/游戏内菜单都是独立窗口，无法对后方画面做背景模糊，
+   因此只保留半透明底色。 */
 .mainmenu_Menu,
 .quickaccessmenu_QuickAccessMenu,
 ._xfZ18oWU_NavigationColumn,
 ._xfZ18oWU_AppColumn,
 ._xfZ18oWU_AppColumn._xfZ18oWU_FocusedColumn {
   background: rgba(52, 52, 58, 0.62) !important;
-  backdrop-filter: blur(34px) saturate(185%) !important;
 }
