@@ -254,13 +254,6 @@
         }
       }
     },
-    "Context Menu Style": {
-      "type": "slider",
-      "default": "tvdeck",
-      "values": {
-        "tvdeck": {}
-      }
-    },
     "Main/QAM Panel Style": {
       "type": "slider",
       "default": "tvdeck",

@@ -130,7 +130,6 @@ CSS Loader installs themes under `~/homebrew/themes/<folder>`. Unzipping the arc
 - [ ] Check the always-on above-card label: header hidden, label above the card, first row not covered; the label sits above the docked row, nothing clipped.
 - [ ] Check `Hide friends playing` on and off on portrait cards.
 - [ ] Confirm default options match the README table.
-- [ ] `Context Menu Style` defaults to `tvdeck`; `Native` injects `css/options/context-menu-native.css`.
 - [ ] `Main/QAM Panel Style` defaults to `tvdeck`; `Frosted` injects `css/options/panel-frosted-glass.css` on `sp`, `menu`, `qam`.
 - [ ] `Context Menu Background` defaults to `Blur`; `Native` and `No Scrim` inject their `css/options/context-menu-bg-*.css` files.
 - [ ] Font check: `grep -rn font-family css/` returns nothing; no font file is present in the zip, so Decky's font plugin keeps control.

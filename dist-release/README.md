@@ -28,7 +28,7 @@ Shots taken at 3840×2160 with default options on a 16:9 setup. They live in the
 - Rounded, clipped and lifted Home/Library cards (always on, no switch).
 - Optional switch to hide friend avatars on game cards ("Hide friends playing").
 - Play button and its dropdown arrow are rendered as two separate buttons (12px gap; arrow keeps its native 24×48 strip with rounded corners), each focusing independently.
-- Style sliders for the context menu panel (`Context Menu Style`, tvdeck glass), Main/QAM panels (`Main/QAM Panel Style`) and the context menu background dim/blur (`Context Menu Background`).
+- Style sliders for Main/QAM panels (`Main/QAM Panel Style`) and the context menu background dim/blur (`Context Menu Background`).
 - Optional switch for tabular figures, so clock, battery and download numbers stop shifting.
 - Custom styling for the Main Menu, Quick Access, notifications/toasts, keyboard and settings screens.
 - Selectable background (Graphite, OLED black, Aurora gradient) and footer style.
@@ -66,7 +66,6 @@ Keep the extracted folder named `tvdeck`, because theme assets are served by fol
 | Colors | Accent Color · Toggle Color (colour pickers) | `#0A84FF` / `#30D158` | Sets the accent colour and the switch/toggle colour via CSS variables. |
 | Hide friends playing | Yes · No | Yes | Hides the friend-avatar bar on portrait game cards (recent games, library grid, game details and similar). |
 | Home Card Lift | Yes · No | Yes | Adds the lift styling to Home and Library cover cards (glass base, resting and focus shadows, focus brightness) and removes bright border outlines including Steam's native 2px focus outline. With `No`, those lift effects are removed and Steam's native border/focus outline returns. Rounded corners and clipping always stay on the cards (radius set by `Corner Size`). Focus scaling and parallax remain controlled by `Focus Effect`, and the sweep by `Focus Sweep`. |
-| Context Menu Style | tvdeck | tvdeck | Controls the context-menu panel surface: frosted glass panel (`rgba(34,34,38,.74)` + `blur(34px) saturate(185%)`). |
 | Main/QAM Panel Style | tvdeck · Frosted | tvdeck | Controls the Main Menu, in-game navigation/App columns and QAM panel surface. `tvdeck` keeps the original sheen over `rgb(28,28,31)`; `Frosted` uses `rgba(52,52,58,.62)` + blur. |
 | Context Menu Background | No Scrim · Native · Blur | Blur | Controls the full-screen modal backdrop behind context menus. `No Scrim` removes dim and blur; `Native` restores Steam's `rgba(0,0,0,.85)` + `blur(3px)`; `Blur` applies the theme's `rgba(0,0,0,.52)` + `blur(26px) saturate(140%)`. |
 
