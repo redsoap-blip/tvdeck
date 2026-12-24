@@ -37,6 +37,7 @@ The folder name must stay `tvdeck`: CSS Loader serves theme files by folder name
 | Option | Values | Default |
 | --- | --- | --- |
 | Focus Effect | Apple TV (Parallax) · Subtle · Off | Apple TV (Parallax) |
+| Focus Sweep | Native · Soft · Off | Native |
 | Background | Graphite · Black (OLED) · Aurora (tvOS 26) | Graphite |
 | Corner Size | Standard · Rounder · Squarer | Standard |
 | Footer | Steam Default · Minimal · Hidden | Steam Default |
@@ -51,7 +52,7 @@ The folder name must stay `tvdeck`: CSS Loader serves theme files by folder name
 ## Notes
 
 - The recent-games row is always docked at the bottom edge of the screen, and the focused game's label always sits above the card row with the "Recent Games" header hidden (neither has a switch).
-- Home and Library cover cards always keep rounded corners and clipping (radius set by `Corner Size`). With `Home Card Lift` enabled, they get the lift styling (glass base, resting/focus shadow and focus brightness) with bright outlines removed (including Steam's native 2px focus outline); turning it off restores Steam's native border and focus outline. Focus scaling and parallax remain controlled by `Focus Effect`, while the native Steam focus sheen sweep is always kept.
+- Home and Library cover cards always keep rounded corners and clipping (radius set by `Corner Size`). With `Home Card Lift` enabled, they get the lift styling (glass base, resting/focus shadow and focus brightness) with bright outlines removed (including Steam's native 2px focus outline); turning it off restores Steam's native border and focus outline. Focus scaling and parallax remain controlled by `Focus Effect`. The cover focus sweep is controlled by a separate `Focus Sweep` slider: `Native` uses Steam's native sweep, `Soft` uses a brighter tvdeck glow and `Off` disables the sweep.
 - `Corner Size` scales the interface corner radii globally: `Standard` keeps the default radii, `Rounder` makes them rounder and `Squarer` makes them squarer; it affects buttons, panels, menus, toggles, keyboard keys, cover cards and other elements that use the radius variables.
 - The Steam menu and Quick Access are separate overlay windows and cannot blur the game behind them, so they use
   opaque glass.

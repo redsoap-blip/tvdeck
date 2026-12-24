@@ -1,6 +1,6 @@
 {
   "name": "tvdeck",
-  "version": "1.1.29",
+  "version": "1.1.30",
   "manifest_version": 9,
   "tabs": {
     "all": [
@@ -97,6 +97,23 @@
           ]
         },
         "Apple TV (Parallax)": {}
+      }
+    },
+    "Focus Sweep": {
+      "type": "slider",
+      "default": "Native",
+      "values": {
+        "Native": {},
+        "Soft": {
+          "css/options/focus-sweep-soft.css": [
+            "sp"
+          ]
+        },
+        "Off": {
+          "css/options/focus-sweep-off.css": [
+            "sp"
+          ]
+        }
       }
     },
     "Background": {

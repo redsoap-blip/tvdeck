@@ -1,0 +1,9 @@
+/* Focus Sweep · Off —— 关闭封面聚焦扫光（Focus Sweep = Off 时注入）
+   压住 Steam 原生 .gpfocus::after 的斜向扫光，不影响卡片缩放/视差/阴影。 */
+
+.BasicUI .appportrait_LibraryItemBox.appportrait_LibraryItemBox::after,
+.BasicUI .appportrait_LibraryItemBox.appportrait_LibraryItemBox.gpfocus::after,
+.BasicUI .appportrait_LibraryItemBox.appportrait_LibraryItemBox.Focusable:focus::after {
+  opacity: 0 !important;
+  animation: none !important;
+}

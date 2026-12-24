@@ -1,0 +1,33 @@
+/* Focus Sweep · Soft —— tvdeck 柔光（Focus Sweep = Soft 时注入）
+   保留原 tvdeck 柔光的 6.4s 顶部缓慢漂移，但把峰值透明度从 0.4 提到 0.55，
+   混合模式由 soft-light 改为 overlay，使明亮封面（如浅色天空）上也能看清。 */
+
+.BasicUI .appportrait_LibraryItemBox.appportrait_LibraryItemBox::after {
+  background: radial-gradient(120% 70% at 50% 0%,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.22) 38%,
+    rgba(255, 255, 255, 0) 65%);
+  background-size: 220% 220%;
+  border-radius: inherit;
+  mix-blend-mode: overlay;
+  opacity: 0 !important;
+  animation: none !important;
+  transition: opacity 0.3s ease;
+}
+
+.BasicUI .appportrait_LibraryItemBox.appportrait_LibraryItemBox.Focusable:focus::after,
+.BasicUI .appportrait_LibraryItemBox.appportrait_LibraryItemBox.gpfocus::after {
+  opacity: 1 !important;
+  animation: tvdeck-sheen-soft 6.4s ease-in-out var(--tvdeck-dur) infinite !important;
+}
+
+@keyframes tvdeck-sheen-soft {
+  0%   { background-position: 50% 0%; }
+  25%  { background-position: 18% 8%; }
+  75%  { background-position: 82% 4%; }
+  100% { background-position: 50% 0%; }
+}
+
+.LowPerfMode .appportrait_LibraryItemBox.appportrait_LibraryItemBox.gpfocus::after {
+  animation: none !important;
+}
