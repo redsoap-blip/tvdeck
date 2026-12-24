@@ -47,7 +47,7 @@ The folder name must stay `tvdeck`: CSS Loader serves theme files by folder name
 | Hide friends playing | Yes · No | Yes |
 | Home Card Lift | Yes · No | Yes |
 | Context Menu Style | Native · tvdeck | tvdeck |
-| Main/QAM Panel Style | tvdeck · Frosted · Slate | tvdeck |
+| Main/QAM Panel Style | tvdeck · Frosted | tvdeck |
 | Context Menu Background | No Scrim · Native · Blur | Blur |
 
 ## Notes

@@ -44,7 +44,7 @@ Shots taken at 3840×2160 with default options on a 16:9 setup. They live in the
 ## Installation
 
 1. Install **Decky Loader** and then the **CSS Loader** plugin from Decky's plugin store.
-2. Download the release archive (`tvdeck-1.1.23.zip`) and extract it so that the folder is named `tvdeck`.
+2. Download the release archive (`tvdeck-1.1.24.zip`) and extract it so that the folder is named `tvdeck`.
    The archive is an install-only package (`theme.json`, `LICENSE`, `css/`); it contains no README or screenshots.
 3. Copy that folder to `~/homebrew/themes/tvdeck`.
    The final path should be `~/homebrew/themes/tvdeck/theme.json`.
@@ -68,7 +68,7 @@ Keep the extracted folder named `tvdeck`, because theme assets are served by fol
 | Hide friends playing | Yes · No | Yes | Hides the friend-avatar bar on portrait game cards (recent games, library grid, game details and similar). |
 | Home Card Lift | Yes · No | Yes | Adds the lift styling to Home and Library cover cards (glass base, 1px top highlight, 1px inner contour, resting and focus shadows). Rounded corners and clipping always stay on the cards (radius set by `Corner Size`); with `No`, the lift styling is removed and Steam's default focus outline shows. Focus scaling and gloss remain controlled by `Focus Effect`. |
 | Context Menu Style | Native · tvdeck | tvdeck | Controls the context-menu panel surface. `Native` uses Steam's opaque `rgb(35,38,46)` without panel blur; `tvdeck` keeps the frosted glass panel (`rgba(34,34,38,.74)` + `blur(34px) saturate(185%)`). |
-| Main/QAM Panel Style | tvdeck · Frosted · Slate | tvdeck | Controls the Main Menu, in-game navigation/App columns and QAM panel surface. `tvdeck` keeps the original sheen over `rgb(28,28,31)`; `Frosted` uses `rgba(52,52,58,.62)` + blur; `Slate` uses translucent blue-grey with a subtle sheen. |
+| Main/QAM Panel Style | tvdeck · Frosted | tvdeck | Controls the Main Menu, in-game navigation/App columns and QAM panel surface. `tvdeck` keeps the original sheen over `rgb(28,28,31)`; `Frosted` uses `rgba(52,52,58,.62)` + blur. |
 | Context Menu Background | No Scrim · Native · Blur | Blur | Controls the full-screen modal backdrop behind context menus. `No Scrim` removes dim and blur; `Native` restores Steam's `rgba(0,0,0,.85)` + `blur(3px)`; `Blur` applies the theme's `rgba(0,0,0,.52)` + `blur(26px) saturate(140%)`. |
 
 The recent-games row is always docked at the bottom, and the focused game's label always sits above the card row with the "Recent Games" header hidden; neither has a switch. Home/Library cards always keep rounded corners and clipping; `Home Card Lift` toggles the lift styling layered on top.
@@ -77,7 +77,7 @@ The recent-games row is always docked at the bottom, and the focused game's labe
 
 tvdeck is derived from [**tvOS Deck**](https://github.com/zoyekerako/tvos-deck) by **K€YOZ** (upstream version 1.1.0). The main differences in this build:
 
-| Area | tvOS Deck (upstream) | tvdeck 1.1.23 |
+| Area | tvOS Deck (upstream) | tvdeck 1.1.24 |
 | --- | --- | --- |
 | Option labels | Partly Chinese (`跟随系统字体`, `隐藏好友正在游玩`) | All labels in English |
 | Font control | Bundled SF Pro / Inter | No font stacks; text keeps Steam's fonts |
@@ -91,7 +91,7 @@ tvdeck is derived from [**tvOS Deck**](https://github.com/zoyekerako/tvos-deck) 
 | Home layout | Tabbed content hidden via `no-home-tabs.css` | Same rule, kept intentionally |
 | Friend avatar toggle | Present under a Chinese label, default Yes | Present as "Hide friends playing", default Yes |
 | Label spacing | — | Extra offset between card and game label, used by the bottom-docked mode |
-| Version / author | 1.1.0, K€YOZ | 1.1.23, Honchane |
+| Version / author | 1.1.0, K€YOZ | 1.1.24, Honchane |
 
 The rest of the styling, including most CSS rules and token values, comes from upstream. See the licence section below.
 
