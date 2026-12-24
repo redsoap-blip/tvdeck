@@ -26,13 +26,10 @@
 .BasicUI .appportrait_LibraryItemBox.appportrait_LibraryItemBox {
   filter: none;
   transform: perspective(900px) rotateX(0deg) rotateY(0deg) scale(1);
-  /* 封面几何始终生效（Corner Size 控制半径）；Home Card Lift 只叠加浮起外观 */
+  /* 封面几何始终生效（Corner Size 控制半径）；去光与浮起外观由 Home Card Lift 提供 */
   border-radius: var(--tvdeck-card-r) !important;
   overflow: hidden !important;
   box-sizing: border-box !important;
-  /* 去掉四边亮光，同时压住 Steam 原生聚焦的 2px 白框 */
-  border: 0 !important;
-  outline: none !important;
 }
 
 .BasicUI .appportrait_LibraryItemBox.appportrait_LibraryItemBox.Focusable:focus,
