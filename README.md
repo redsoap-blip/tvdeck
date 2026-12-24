@@ -46,8 +46,8 @@
 | Colors（配色） | 强调色、开关色 | `#0A84FF` / `#30D158` |
 | Hide friends playing（隐藏好友动态） | Yes · No | Yes |
 | Home Card Lift（封面圆角裁剪与浮起） | Yes · No | Yes |
-| Context Menu Style（呼出菜单样式） | Native · tvdeck · Highlight | tvdeck |
-| Main/QAM Panel Style（主菜单/QAM 面板样式） | tvdeck · Frosted · Gradient · Edgelit · Slate | tvdeck |
+| Context Menu Style（呼出菜单样式） | Native · tvdeck | tvdeck |
+| Main/QAM Panel Style（主菜单/QAM 面板样式） | tvdeck · Frosted · Slate | tvdeck |
 | Context Menu Background（呼出菜单背景） | No Scrim · Native · Blur | Blur |
 
 ## 说明

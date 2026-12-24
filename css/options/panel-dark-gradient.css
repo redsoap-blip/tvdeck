@@ -1,9 +1,0 @@
-/* Main/QAM Panel Style · Gradient：顶部亮灰蓝、底部收深的半透明渐变 + 轻模糊 */
-.mainmenu_Menu,
-.quickaccessmenu_QuickAccessMenu,
-._xfZ18oWU_NavigationColumn,
-._xfZ18oWU_AppColumn,
-._xfZ18oWU_AppColumn._xfZ18oWU_FocusedColumn {
-  background: linear-gradient(180deg, rgba(44, 46, 54, 0.86) 0%, rgba(20, 24, 32, 0.9) 100%) !important;
-  backdrop-filter: blur(24px) saturate(160%) !important;
-}

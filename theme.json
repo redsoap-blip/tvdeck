@@ -1,6 +1,6 @@
 {
   "name": "tvdeck",
-  "version": "1.1.22",
+  "version": "1.1.23",
   "manifest_version": 9,
   "tabs": {
     "all": [
@@ -279,14 +279,7 @@
             "qam"
           ]
         },
-        "tvdeck": {},
-        "Highlight": {
-          "css/options/context-menu-highlight.css": [
-            "sp",
-            "menu",
-            "qam"
-          ]
-        }
+        "tvdeck": {}
       }
     },
     "Main/QAM Panel Style": {
@@ -296,20 +289,6 @@
         "tvdeck": {},
         "Frosted": {
           "css/options/panel-frosted-glass.css": [
-            "sp",
-            "menu",
-            "qam"
-          ]
-        },
-        "Gradient": {
-          "css/options/panel-dark-gradient.css": [
-            "sp",
-            "menu",
-            "qam"
-          ]
-        },
-        "Edgelit": {
-          "css/options/panel-edge-lit.css": [
             "sp",
             "menu",
             "qam"
