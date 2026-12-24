@@ -44,7 +44,7 @@ Shots taken at 3840×2160 with default options on a 16:9 setup. They live in the
 ## Installation
 
 1. Install **Decky Loader** and then the **CSS Loader** plugin from Decky's plugin store.
-2. Download the release archive (`tvdeck-1.1.24.zip`) and extract it so that the folder is named `tvdeck`.
+2. Download the release archive (`tvdeck-1.1.25.zip`) and extract it so that the folder is named `tvdeck`.
    The archive is an install-only package (`theme.json`, `LICENSE`, `css/`); it contains no README or screenshots.
 3. Copy that folder to `~/homebrew/themes/tvdeck`.
    The final path should be `~/homebrew/themes/tvdeck/theme.json`.
@@ -62,7 +62,6 @@ Keep the extracted folder named `tvdeck`, because theme assets are served by fol
 | Footer | Steam Default · Minimal · Hidden | Steam Default | `Minimal` applies the compact footer styling; `Hidden` additionally hides the footer. |
 | Keyboard Styling | Yes · No | Yes | Applies the themed on-screen keyboard when enabled. |
 | Corner Size | Standard · Rounder · Squarer | Standard | Scales interface corner radii globally (buttons, panels, menus, toggles, keyboard keys, cover cards and other elements using the radius variables). `Rounder` uses larger radii, `Squarer` smaller ones. |
-| Reduce Transparency | Yes · No | No | Replaces translucent surfaces with more opaque ones. |
 | Tabular Numbers | Yes · No | Yes | Gives clock, battery and download numbers equal-width digits so they stop shifting. |
 | Colors | Accent Color · Toggle Color (colour pickers) | `#0A84FF` / `#30D158` | Sets the accent colour and the switch/toggle colour via CSS variables. |
 | Hide friends playing | Yes · No | Yes | Hides the friend-avatar bar on portrait game cards (recent games, library grid, game details and similar). |
@@ -77,7 +76,7 @@ The recent-games row is always docked at the bottom, and the focused game's labe
 
 tvdeck is derived from [**tvOS Deck**](https://github.com/zoyekerako/tvos-deck) by **K€YOZ** (upstream version 1.1.0). The main differences in this build:
 
-| Area | tvOS Deck (upstream) | tvdeck 1.1.24 |
+| Area | tvOS Deck (upstream) | tvdeck 1.1.25 |
 | --- | --- | --- |
 | Option labels | Partly Chinese (`跟随系统字体`, `隐藏好友正在游玩`) | All labels in English |
 | Font control | Bundled SF Pro / Inter | No font stacks; text keeps Steam's fonts |
@@ -91,7 +90,7 @@ tvdeck is derived from [**tvOS Deck**](https://github.com/zoyekerako/tvos-deck) 
 | Home layout | Tabbed content hidden via `no-home-tabs.css` | Same rule, kept intentionally |
 | Friend avatar toggle | Present under a Chinese label, default Yes | Present as "Hide friends playing", default Yes |
 | Label spacing | — | Extra offset between card and game label, used by the bottom-docked mode |
-| Version / author | 1.1.0, K€YOZ | 1.1.24, Honchane |
+| Version / author | 1.1.0, K€YOZ | 1.1.25, Honchane |
 
 The rest of the styling, including most CSS rules and token values, comes from upstream. See the licence section below.
 

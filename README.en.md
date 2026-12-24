@@ -41,7 +41,6 @@ The folder name must stay `tvdeck`: CSS Loader serves theme files by folder name
 | Corner Size | Standard · Rounder · Squarer | Standard |
 | Footer | Steam Default · Minimal · Hidden | Steam Default |
 | Keyboard Styling | Yes · No | Yes |
-| Reduce Transparency | Yes · No | No |
 | Tabular Numbers | Yes · No | Yes |
 | Colors | Accent color, toggle color | `#0A84FF` / `#30D158` |
 | Hide friends playing | Yes · No | Yes |

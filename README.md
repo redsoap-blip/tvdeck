@@ -41,7 +41,6 @@
 | Corner Size（圆角大小） | Standard · Rounder · Squarer | Standard |
 | Footer（底栏） | Steam Default · Minimal · Hidden | Steam Default |
 | Keyboard Styling（键盘样式） | Yes · No | Yes |
-| Reduce Transparency（减少透明） | Yes · No | No |
 | Tabular Numbers（数字等宽对齐） | Yes · No | Yes |
 | Colors（配色） | 强调色、开关色 | `#0A84FF` / `#30D158` |
 | Hide friends playing（隐藏好友动态） | Yes · No | Yes |
