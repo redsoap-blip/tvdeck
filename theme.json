@@ -258,13 +258,6 @@
       "type": "slider",
       "default": "tvdeck",
       "values": {
-        "Native": {
-          "css/options/context-menu-native.css": [
-            "sp",
-            "menu",
-            "qam"
-          ]
-        },
         "tvdeck": {}
       }
     },

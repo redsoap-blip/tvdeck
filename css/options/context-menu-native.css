@@ -1,7 +1,0 @@
-/* Context Menu Style · Native：Steam 原生上下文菜单底色（不透明 rgb(35,38,46)，无面板模糊） */
-.gamepadcontextmenu_contextMenuContents,
-.gamepadcontextmenu_contextMenu {
-  background: rgb(35, 38, 46) !important;
-  backdrop-filter: none !important;
-  box-shadow: none !important;
-}
