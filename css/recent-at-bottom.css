@@ -28,13 +28,7 @@
   pointer-events: auto;
 }
 
-/* 4) "最近游戏"-Überschrift sichtbar halten (Standard blendet sie per
-      HeaderExit auf opacity:0 aus). */
-.gamepadhome_RecentSection_39tNv .gamepadhomerecentgames_RecentGamesHeaderLabel {
-  opacity: 0.7 !important;
-}
-
-/* 5) Label-Zone (Spielname + Spielzeit) nicht beschneiden: die feste Höhe von
+/* 4) Label-Zone (Spielname + Spielzeit) nicht beschneiden: die feste Höhe von
       52px plus translateY reicht für zwei Zeilen nicht aus. */
 .gamepadhome_RecentSection_39tNv .gamepadhomerecentgames_RecentGamesContainer,
 .gamepadhome_RecentSection_39tNv .gamepadhomerecentgames_RecentGamesInnerContainer,
@@ -49,7 +43,7 @@
   padding-bottom: 4px;
 }
 
-/* 6) Das große Hintergrundbild bleibt oben, wenn nur "at bottom" aktiv ist.
+/* 5) Das große Hintergrundbild bleibt oben, wenn nur "at bottom" aktiv ist.
       Geometrie: Höhe = Clusterhöhe (100%) + ursprüngliches 24vh-Padding,
       Verschiebung hebt es exakt auf y=0 des Viewports; das 20px-Padding des
       Abschnitts (Label-Zone) wird mit eingerechnet. */

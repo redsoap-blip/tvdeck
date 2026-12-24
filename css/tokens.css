@@ -105,11 +105,6 @@
   to   { transform: scale(1); opacity: 1; }
 }
 
-@keyframes tvdeck-slide-up {
-  from { transform: translateY(14px); opacity: 0; }
-  to   { transform: translateY(0); opacity: 1; }
-}
-
 /* Bewegung reduzieren: Steam-Einstellung „Bewegung reduzieren“ / Low-Perf */
 @media (prefers-reduced-motion: reduce) {
   :root {

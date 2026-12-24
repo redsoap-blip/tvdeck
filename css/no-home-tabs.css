@@ -1,11 +1,4 @@
-/* 隐藏首页（Big Picture）里「最近游戏」之外的其它货架（TabbedContent）。
-   选择器使用 CSS Loader 可翻译的语义类名，与 tvdeck Home Bundle 的
-   recent-games-at-bottom.css 保持一致，避免写死 Steam 的哈希后缀。 */
-
-.gamepadpage_GamepadPage .gamepadhome_TabbedContent .gamepadtabbedpage_GamepadTabbedPage div,
-.gamepadpage_GamepadPage .gamepadhome_TabbedContent .gamepadtabbedpage_GamepadTabbedPage button {
-  display: none !important;
-}
+/* 隐藏首页（Big Picture）里「最近游戏」之外的其它货架（TabbedContent）。 */
 
 .gamepadpage_GamepadPage .gamepadhome_TabbedContent {
   display: none;
