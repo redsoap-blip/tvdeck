@@ -1,6 +1,6 @@
 {
   "name": "tvdeck",
-  "version": "1.1.30",
+  "version": "1.1.31",
   "manifest_version": 9,
   "tabs": {
     "all": [
@@ -100,20 +100,15 @@
       }
     },
     "Focus Sweep": {
-      "type": "slider",
-      "default": "Native",
+      "type": "checkbox",
+      "default": "Yes",
       "values": {
-        "Native": {},
-        "Soft": {
-          "css/options/focus-sweep-soft.css": [
-            "sp"
-          ]
-        },
-        "Off": {
+        "No": {
           "css/options/focus-sweep-off.css": [
             "sp"
           ]
-        }
+        },
+        "Yes": {}
       }
     },
     "Background": {

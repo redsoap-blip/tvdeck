@@ -7,7 +7,7 @@ This file describes how to build and check the release archive. It does not desc
 The zip must contain a single top-level folder named `tvdeck`, not loose files:
 
 ```
-tvdeck-1.1.30.zip
+tvdeck-1.1.31.zip
 └── tvdeck/
     ├── theme.json
     ├── LICENSE
@@ -34,7 +34,6 @@ tvdeck-1.1.30.zip
             ├── context-menu-bg-native.css
             ├── context-menu-bg-no-scrim.css
             ├── panel-frosted-glass.css
-            ├── focus-sweep-soft.css
             └── focus-sweep-off.css
 ```
 
@@ -57,7 +56,7 @@ tvdeck/
 
 ## File name
 
-`tvdeck-1.1.30.zip` — theme name plus the `version` value from `theme.json`.
+`tvdeck-1.1.31.zip` — theme name plus the `version` value from `theme.json`.
 
 ## Must be included
 
@@ -66,7 +65,7 @@ tvdeck/
 - Every file under `css/` and `css/options/` referenced by `theme.json`.
 - No font assets and no `font-family` declarations: typography is left to Steam and to Decky's font plugin.
 
-This yields exactly 25 files: `theme.json` + `LICENSE` + 23 CSS files. The archive is an install-only package for CSS Loader.
+This yields exactly 24 files: `theme.json` + `LICENSE` + 22 CSS files. The archive is an install-only package for CSS Loader.
 
 ## Must be excluded
 
@@ -89,7 +88,7 @@ Run from the parent directory of the theme, so the zip root is the folder itself
 
 ```
 cd "$HOME/homebrew/themes"      # <themes-dir>: the parent folder of tvdeck/
-zip -r tvdeck-1.1.30.zip tvdeck \
+zip -r tvdeck-1.1.31.zip tvdeck \
   -x "tvdeck/config_USER.json" \
   -x "tvdeck/README.md" \
   -x "tvdeck/README.en.md" \
@@ -105,7 +104,7 @@ zip -r tvdeck-1.1.30.zip tvdeck \
 Then verify the contents before release:
 
 ```
-unzip -l tvdeck-1.1.30.zip
+unzip -l tvdeck-1.1.31.zip
 ```
 
 The first path component of every entry must be `tvdeck/`.
@@ -120,7 +119,7 @@ CSS Loader installs themes under `~/homebrew/themes/<folder>`. Unzipping the arc
 
 ## Pre-release checklist (manual)
 
-- [ ] `theme.json` parses as JSON; `name` is `tvdeck`, `version` is `1.1.30`, `manifest_version` is `9`, `author` is `Honchane`, and `id` is unchanged.
+- [ ] `theme.json` parses as JSON; `name` is `tvdeck`, `version` is `1.1.31`, `manifest_version` is `9`, `author` is `Honchane`, and `id` is unchanged.
 - [ ] Every path in `inject` and every patch value path exists inside the zip.
 - [ ] `config_USER.json` is absent from the zip.
 - [ ] Zip has a single top-level `tvdeck/` folder and no sibling theme folder.
@@ -138,7 +137,7 @@ CSS Loader installs themes under `~/homebrew/themes/<folder>`. Unzipping the arc
 - [ ] `Home Card Lift` defaults to `Yes` and injects `css/home-card-lift.css` on `sp`; with `No` the lift styling is gone but rounded corners/clipping remain (from `css/home.css`, radius via `--tvdeck-card-r`) and Steam's default focus outline shows.
 - [ ] `Corner Size` defaults to `Standard`; `Rounder` and `Squarer` override `--tvdeck-r-xs/s/m/l/xl`, `--tvdeck-r-key` and `--tvdeck-card-r`, and no radius literals remain in controls.css, qam.css, keyboard.css or the collapsed main menu row.
 - [ ] Check against the current Steam client on the test device; do not claim a specific Steam version in the README.
-- [ ] Zip holds exactly 25 files (theme.json + LICENSE + 23 CSS) and only the folders `tvdeck/`, `tvdeck/css/`, `tvdeck/css/options/`.
+- [ ] Zip holds exactly 24 files (theme.json + LICENSE + 22 CSS) and only the folders `tvdeck/`, `tvdeck/css/`, `tvdeck/css/options/`.
 - [ ] Zip contains no `README.md` and no `screenshots/` entry (install-only package).
 - [ ] Screenshots in the repository are current; they are referenced by the repo README only.
 - [ ] Confirm the MIT licence text and the upstream copyright notice (`Copyright (c) 2026 tvOS Deck contributors`) are present in the zip.
