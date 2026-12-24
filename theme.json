@@ -1,6 +1,6 @@
 {
   "name": "tvdeck",
-  "version": "1.1.28",
+  "version": "1.1.29",
   "manifest_version": 9,
   "tabs": {
     "all": [
@@ -72,9 +72,6 @@
           "--tvdeck-parallax": [
             "none"
           ],
-          "--tvdeck-gloss": [
-            "0"
-          ],
           "--tvdeck-card-scale-wide": [
             "1"
           ],
@@ -91,9 +88,6 @@
           ],
           "--tvdeck-parallax": [
             "none"
-          ],
-          "--tvdeck-gloss": [
-            "0.5"
           ],
           "--tvdeck-card-scale-wide": [
             "1.025"

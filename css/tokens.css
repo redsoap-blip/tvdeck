@@ -62,7 +62,6 @@
   --tvdeck-label-z: 21;
   --tvdeck-parallax: tvdeck-parallax 6.4s ease-in-out var(--tvdeck-dur) infinite;
   --tvdeck-parallax-wide: tvdeck-parallax-soft 6.4s ease-in-out var(--tvdeck-dur) infinite;
-  --tvdeck-gloss: 1;
 
   /* ---- Bewegung --------------------------------------------------------- */
   --tvdeck-dur: 0.3s;
@@ -99,14 +98,6 @@
   25%  { transform: perspective(1400px) rotateX(1.2deg) rotateY(-1.4deg) scale(var(--tvdeck-card-scale)); }
   75%  { transform: perspective(1400px) rotateX(-0.9deg) rotateY(1.4deg) scale(var(--tvdeck-card-scale)); }
   100% { transform: perspective(1400px) rotateX(0deg) rotateY(0deg) scale(var(--tvdeck-card-scale)); }
-}
-
-/* Lichtreflex, der synchron zur Parallax-Bewegung über die Kachel wandert */
-@keyframes tvdeck-glare {
-  0%   { background-position: 50% 0%; }
-  25%  { background-position: 18% 8%; }
-  75%  { background-position: 82% 4%; }
-  100% { background-position: 50% 0%; }
 }
 
 @keyframes tvdeck-pop {
