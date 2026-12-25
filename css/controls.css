@@ -369,6 +369,10 @@ button.gamepaddropdown_DropDownControlButton.DialogButton {
      四角留白约 13px，和标题那条 margin-bottom 的节奏保持一致；
      想再调只改倍数（×1 = 12px，×1.25 = 15px，×1.5 = 18px）。 */
   padding: calc(var(--tvdeck-label-gap) * 1.5);
+  width: fit-content;
+  /* transition 常驻，保证收起子菜单、多列条件解除后回退过渡照常执行 */
+  transition: transform 0.24s cubic-bezier(0.16, 0.86, 0.43, 0.99),
+    filter 0.24s cubic-bezier(0.16, 0.86, 0.43, 0.99);
   /* 外阴影不放在面板上（Chromium 会把圆角外、矩形内的那一小块填成硬边深色），
      改由容器上的独立图层承载，见下面的 ::before。这里只保留 inset 玻璃边缘高光。 */
   box-shadow: var(--tvdeck-glass-edge);
@@ -386,6 +390,10 @@ button.gamepaddropdown_DropDownControlButton.DialogButton {
   position: relative;
   overflow: visible;
   isolation: isolate;
+  /* overflow:visible 会让 flex 最小高度变成整列内容高度（33 项子菜单把容器撑到约 1444px
+     并顶出屏幕上方）；补 min-height:0 + max-height:100% 让容器收缩回弹层、子菜单内部滚动 */
+  min-height: 0;
+  max-height: 100%;
 }
 
 .gamepadcontextmenu_BasicContextMenuContainer::before {
@@ -396,6 +404,54 @@ button.gamepaddropdown_DropDownControlButton.DialogButton {
   box-shadow: var(--tvdeck-panel-shadow);
   pointer-events: none;
   z-index: -1;
+}
+
+/* 子菜单级联（如分辨率「更多选项」）：真宽度自适应、左页位置不动、右页叠放 + 层级动效，与 bundle 一致 */
+.gamepadcontextmenu_BasicContextMenuContainer
+  .gamepadcontextmenu_contextMenuContents:has(.gamepadcontextmenu_SubMenu) .gamepadcontextmenu_contextMenuItem,
+.gamepadcontextmenu_BasicContextMenuContainer
+  .gamepadcontextmenu_contextMenuContents + .gamepadcontextmenu_contextMenuContents .gamepadcontextmenu_contextMenuItem {
+  min-width: 0 !important;
+}
+
+/* tvdeck-pop 带 transform:scale(1) 的 both 填充，会压住左页 scale(0.96)；对含子菜单项的页面展开前后一致关掉 */
+.gamepadcontextmenu_contextMenuContents:has(.gamepadcontextmenu_SubMenu) {
+  animation: none;
+}
+
+.gamepadcontextmenu_BasicContextMenuContainer:has(> .gamepadcontextmenu_contextMenuContents + .gamepadcontextmenu_contextMenuContents)::before {
+  box-shadow: none !important;
+}
+
+.gamepadcontextmenu_BasicContextMenuModal:has(> .gamepadcontextmenu_BasicContextMenuContainer > .gamepadcontextmenu_contextMenuContents + .gamepadcontextmenu_contextMenuContents) > .gamepadcontextmenu_BasicContextMenuHeader {
+  display: none !important;
+}
+
+.gamepadcontextmenu_contextMenuContents:has(+ .gamepadcontextmenu_contextMenuContents) {
+  margin-inline-end: 0 !important;
+  transform: scale(0.96);
+  transform-origin: center center;
+  filter: brightness(0.62) saturate(0.85);
+}
+
+@keyframes tvdeck-sub-cascade-in {
+  from { opacity: 0; transform: translateX(-14px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.gamepadcontextmenu_BasicContextMenuContainer > .gamepadcontextmenu_contextMenuContents + .gamepadcontextmenu_contextMenuContents {
+  position: absolute;
+  inset-inline-start: calc(100% - 20px);
+  right: auto;
+  top: 0;
+  bottom: auto;
+  height: fit-content;
+  max-height: 100%;
+  width: fit-content;
+  z-index: 1;
+  filter: brightness(1.12);
+  box-shadow: -14px 6px 30px rgba(0, 0, 0, 0.58), -4px 0 12px rgba(0, 0, 0, 0.34), var(--tvdeck-glass-edge) !important;
+  animation: tvdeck-sub-cascade-in 0.24s cubic-bezier(0.16, 0.86, 0.43, 0.99);
 }
 
 .gamepadcontextmenu_contextMenuContents > :first-child {
