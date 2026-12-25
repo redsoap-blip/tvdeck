@@ -412,6 +412,8 @@ button.gamepaddropdown_DropDownControlButton.DialogButton {
 .gamepadcontextmenu_BasicContextMenuContainer
   .gamepadcontextmenu_contextMenuContents + .gamepadcontextmenu_contextMenuContents .gamepadcontextmenu_contextMenuItem {
   min-width: 0 !important;
+  /* 去掉 280px 下限后，较长可断行文字会在 fit-content 面板里折行；强制单行，宽度仍贴合最长项 */
+  white-space: nowrap !important;
 }
 
 /* tvdeck-pop 带 transform:scale(1) 的 both 填充，会压住左页 scale(0.96)；对含子菜单项的页面展开前后一致关掉 */
@@ -421,10 +423,6 @@ button.gamepaddropdown_DropDownControlButton.DialogButton {
 
 .gamepadcontextmenu_BasicContextMenuContainer:has(> .gamepadcontextmenu_contextMenuContents + .gamepadcontextmenu_contextMenuContents)::before {
   box-shadow: none !important;
-}
-
-.gamepadcontextmenu_BasicContextMenuModal:has(> .gamepadcontextmenu_BasicContextMenuContainer > .gamepadcontextmenu_contextMenuContents + .gamepadcontextmenu_contextMenuContents) > .gamepadcontextmenu_BasicContextMenuHeader {
-  display: none !important;
 }
 
 .gamepadcontextmenu_contextMenuContents:has(+ .gamepadcontextmenu_contextMenuContents) {
