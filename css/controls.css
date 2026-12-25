@@ -416,6 +416,19 @@ button.gamepaddropdown_DropDownControlButton.DialogButton {
   white-space: nowrap !important;
 }
 
+/* 含子菜单箭头的一级菜单：为普通项右侧预留独立「箭头列」，带箭头的子菜单项保持原生 2px，
+   使右箭头恒定落在最长文本右侧约 36px 并右对齐成一列，不缩在短文本旁；完全自适应文本长度。 */
+.gamepadcontextmenu_BasicContextMenuContainer
+  .gamepadcontextmenu_contextMenuContents:has(.gamepadcontextmenu_SubMenu)
+  .gamepadcontextmenu_contextMenuItem {
+  padding-inline-end: 40px !important;
+}
+.gamepadcontextmenu_BasicContextMenuContainer
+  .gamepadcontextmenu_contextMenuContents:has(.gamepadcontextmenu_SubMenu)
+  .gamepadcontextmenu_contextMenuItem.gamepadcontextmenu_SubMenu {
+  padding-inline-end: 2px !important;
+}
+
 /* tvdeck-pop 带 transform:scale(1) 的 both 填充，会压住左页 scale(0.96)；对含子菜单项的页面展开前后一致关掉 */
 .gamepadcontextmenu_contextMenuContents:has(.gamepadcontextmenu_SubMenu) {
   animation: none;
