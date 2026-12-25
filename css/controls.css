@@ -406,6 +406,26 @@ button.gamepaddropdown_DropDownControlButton.DialogButton {
   z-index: -1;
 }
 
+/* 纯平铺长下拉（如 设置→显示→分辨率，21 项）：限高 82% + 自适应宽度，
+   与同页「最大游戏分辨率」下拉的自然高度（约 533px / 82%）对齐，观感统一；
+   两者由 Steam 原生 flex 自动垂直居中，这里不覆盖 position/top，保留 overflow:visible
+   与 min-height:0 让 ::before 外阴影不被裁。
+   实测原生菜单项同时带 min-width:280px 与 width:279.997px，必须一并覆盖才能收缩；
+   :not(:has(.gamepadcontextmenu_SubMenu)) 排除带「更多选项」的级联菜单（避免把 11 项
+   + 分隔线 + 子菜单的「最大游戏分辨率」误限高）；第 12 个直接子元素作结构判据，
+   普通短右键菜单不受影响。 */
+.gamepadcontextmenu_BasicContextMenuContainer:has(> .gamepadcontextmenu_contextMenuContents > .gamepadcontextmenu_contextMenuItem:nth-child(12)):not(:has(.gamepadcontextmenu_SubMenu)) {
+  max-height: 82% !important;
+}
+.gamepadcontextmenu_BasicContextMenuContainer:has(> .gamepadcontextmenu_contextMenuContents > .gamepadcontextmenu_contextMenuItem:nth-child(12)):not(:has(.gamepadcontextmenu_SubMenu)) > .gamepadcontextmenu_contextMenuContents {
+  max-height: 100% !important;
+}
+.gamepadcontextmenu_BasicContextMenuContainer:has(> .gamepadcontextmenu_contextMenuContents > .gamepadcontextmenu_contextMenuItem:nth-child(12)):not(:has(.gamepadcontextmenu_SubMenu)) > .gamepadcontextmenu_contextMenuContents > .gamepadcontextmenu_contextMenuItem {
+  min-width: 0 !important;
+  width: auto !important;
+  white-space: nowrap !important;
+}
+
 /* 子菜单级联（如分辨率「更多选项」）：真宽度自适应、左页位置不动、右页叠放 + 层级动效，与 bundle 一致 */
 .gamepadcontextmenu_BasicContextMenuContainer
   .gamepadcontextmenu_contextMenuContents:has(.gamepadcontextmenu_SubMenu) .gamepadcontextmenu_contextMenuItem,
