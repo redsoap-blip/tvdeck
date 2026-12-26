@@ -109,6 +109,14 @@ body:has(.appproperties_AppProperties) button.gamepaddialog_Button.DialogButton:
   transform: scale(var(--tvdeck-row-scale)) !important;
 }
 
+/* 属性页圆角卡片：全局 --tvdeck-focus-shadow（y14 / blur28 / spread-6）负 spread 把 12px 圆角
+   缩成 6px 再被大模糊糊平，在宽圆角卡片上呈矩形黑带；属性页内改用贴合圆角弧度的轻阴影
+   （下移 3px、模糊 8px、负 spread 仅 -2px，保留约 10px 圆角弧度）。 */
+body:has(.appproperties_AppProperties) .gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocus,
+body:has(.appproperties_AppProperties) .gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocuswithin:has(.gamepaddialog_Toggle.gpfocus) {
+  box-shadow: 0 3px 8px -2px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
 /* --------------------------------------------------------------------------
    游戏属性 →「游戏版本及测试版」说明框与 Beta 版本表
    - 说明框 gamepaddialog_Field.appproperties_NoBottomGap 原生 padding:0，文字顶满灰盒，
