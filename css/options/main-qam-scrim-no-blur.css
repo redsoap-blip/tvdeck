@@ -1,0 +1,5 @@
+/* Main/QAM Scrim · No Blur：保留原生 0.7 黑色暗化，去掉 8px 背景模糊 */
+#MainNavMenu-Rest > ._85W1mzCisHc- {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}

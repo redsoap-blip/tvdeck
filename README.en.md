@@ -49,6 +49,7 @@ The folder name must stay `tvdeck`: CSS Loader serves theme files by folder name
 | Home Card Lift | Yes · No | Yes |
 | Main/QAM Panel Style | tvdeck · Frosted | tvdeck |
 | Context Menu Background | No Scrim · Native · Blur | Blur |
+| Main/QAM Scrim | Native · No Blur · No Dim · Off | Native |
 
 ## Notes
 
@@ -57,6 +58,7 @@ The folder name must stay `tvdeck`: CSS Loader serves theme files by folder name
 - `Corner Size` scales the interface corner radii globally: `Standard` keeps the default radii, `Rounder` makes them rounder and `Squarer` makes them squarer; it affects buttons, panels, menus, toggles, keyboard keys, cover cards and other elements that use the radius variables.
 - `Avatar Corners` controls the corner radius of all avatars (friend lists, game details, QAM, activity feed, friend hover popup and bottom-right notifications): `Native` leaves Steam's native look untouched, `Rounded` uses the `Corner Size` small radius, `Circle` makes them round.
 - `Hide Avatar Frame` defaults to `Yes` and hides Steam custom avatar frames (including those in the friend hover popup), with avatars following `Avatar Corners`; `No` shows the frames.
+- `Main/QAM Scrim` controls the backdrop layer on the Steam main window when opening the Main Menu or Quick Access Menu (both are affected at once): `Native` keeps Steam's `rgba(0,0,0,0.7)` dim + `blur(8px)`, `No Blur` removes the blur, `No Dim` removes the dim, and `Off` hides the scrim entirely.
 - The Steam menu and Quick Access are separate overlay windows and cannot blur the game behind them, so they use
   opaque glass.
 - The theme sets no font stacks; text keeps Steam's own fonts so font plugins stay in control.

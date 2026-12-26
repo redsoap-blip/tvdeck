@@ -1,0 +1,5 @@
+/* Main/QAM Scrim · Off：呼出主菜单时不显示背景遮罩（暗化与模糊一并关闭） */
+#MainNavMenu-Rest > ._85W1mzCisHc- {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}

@@ -1,6 +1,6 @@
 {
   "name": "tvdeck",
-  "version": "1.1.38",
+  "version": "1.1.39",
   "manifest_version": 9,
   "tabs": {
     "all": [
@@ -311,6 +311,28 @@
           ]
         },
         "Blur": {}
+      }
+    },
+    "Main/QAM Scrim": {
+      "type": "slider",
+      "default": "Native",
+      "values": {
+        "Native": {},
+        "No Blur": {
+          "css/options/main-qam-scrim-no-blur.css": [
+            "sp"
+          ]
+        },
+        "No Dim": {
+          "css/options/main-qam-scrim-no-dim.css": [
+            "sp"
+          ]
+        },
+        "Off": {
+          "css/options/main-qam-scrim-off.css": [
+            "sp"
+          ]
+        }
       }
     }
   },

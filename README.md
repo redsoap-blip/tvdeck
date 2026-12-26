@@ -49,6 +49,7 @@
 | Home Card Lift（封面圆角裁剪与浮起） | Yes · No | Yes |
 | Main/QAM Panel Style（主菜单/QAM 面板样式） | tvdeck · Frosted | tvdeck |
 | Context Menu Background（呼出菜单背景） | No Scrim · Native · Blur | Blur |
+| Main/QAM Scrim（主菜单/QAM 背景遮罩） | Native · No Blur · No Dim · Off | Native |
 
 ## 说明
 
@@ -57,6 +58,7 @@
 - `Corner Size` 统一缩放界面圆角：`Standard` 为默认半径，`Rounder` 更圆，`Squarer` 更方；影响按钮、面板、菜单、开关、键盘按键、封面卡片等使用圆角变量的元素。
 - `Avatar Corners` 统一控制所有头像圆角（含好友列表、详情页、QAM、动态流、好友悬浮弹窗与右下角通知）：`Native` 不覆盖、走 Steam 原生；`Rounded` 为 `Corner Size` 的小圆角；`Circle` 为圆形。
 - `Hide Avatar Frame` 默认 `Yes` 隐藏 Steam 自定义头像框（含好友悬浮弹窗内的头像框），头像按 `Avatar Corners` 正常显示；`No` 显示头像框。
+- `Main/QAM Scrim` 控制呼出主菜单（Main）或快捷访问（QAM）时主窗口背景的遮罩层，两者同时生效：`Native` 保留原生 `rgba(0,0,0,0.7)` 暗化 + `blur(8px)`，`No Blur` 去模糊保留暗化，`No Dim` 去暗化保留模糊，`Off` 完全隐藏遮罩。
 - Steam 菜单与快捷访问是独立的覆盖窗口，无法模糊其后的游戏画面，因此使用不透明玻璃底色。
 - 主题不设置任何字体栈，文字沿用 Steam 自身字体，把字体控制权留给字体插件。
 - 非官方粉丝主题，与 Apple、Valve 无关联。
