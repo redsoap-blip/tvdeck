@@ -31,17 +31,6 @@
   box-shadow: var(--tvdeck-focus-shadow);
 }
 
-/* 佩戴头像框时，头像图片是方角，胶囊圆角不能太激进：
-   恢复 40px 高度、圆角上限 6px；左右 padding 左 7px、右 9px（胶囊 48px），
-   在线状态蓝条只比粉色框可见右缘多约 1px，右侧多留 2px 补偿（视觉左约 4.7px、右约 6px）；
-   右边距 5px 避免贴屏幕右缘在聚焦放大时被裁切。 */
-.header_HeaderItem:has(.avatarFrame) {
-  height: 40px;
-  padding: 0 9px 0 7px !important;
-  margin-right: 5px;
-  border-radius: min(var(--tvdeck-r-s), 6px) !important;
-}
-
 .header_Clock {
   font-weight: 600 !important;
   letter-spacing: -0.01em !important;

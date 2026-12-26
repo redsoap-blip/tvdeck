@@ -553,6 +553,12 @@ body:has(._zzZzSSlx_BetaRow.gpfocus) .focusring_FocusRing {
   padding: 8px;
 }
 
+/* 截图分享等菜单的内层深色容器（ContainerGamepad / _1bJqBxnJqUE-）原生为直角矩形，
+   贴在 28px 圆角菜单面板里四角突兀；给 r-s 圆角与面板同心协调。 */
+.gamepadcontextmenu_BasicContextMenuContainer ._1bJqBxnJqUE- {
+  border-radius: var(--tvdeck-r-s) !important;
+}
+
 .gamepadcontextmenu_contextMenuItem,
 .gamepadcontextmenu_contextMenuItem:is(.Stream, .Connect, .PlayMusic, .Resume, .BorrowApp,
   .Download, .Update, .PreLoad, .Install, .Stop) {
@@ -846,52 +852,5 @@ button.gamepaddialog_Button.DialogButton:enabled:has(.fp-font-row) {
 }
 
 /* --------------------------------------------------------------------------
-   头像与好友悬浮资料弹窗（与 tvdeck Home Bundle 同步）
+   头像与好友悬浮资料弹窗：规则集中在 css/avatars.css（共享源 shared/avatars.css）
    -------------------------------------------------------------------------- */
-
-/* Steam 好友头像默认是直角，统一成圆形（含 QAM / 列表 / 详情页）；
-   好友区 / QAM / 动态流 / 弹窗里用更具体的选择器覆盖成 r-s / r-m 圆角 */
-img.avatar {
-  border-radius: 50% !important;
-}
-
-/* 设置 → 家庭 → 家庭成员：72px 大头像与好友悬浮弹窗同比例，用 r-m 圆角 */
-.familysharedcomponents_FamilyMemberRow img.avatar {
-  border-radius: var(--tvdeck-r-m) !important;
-}
-
-/* 顶栏与主菜单的当前用户头像：只给头像图片加 r-s 圆角（覆盖全局 50% 圆形）。
-   不要给外层容器加 overflow:hidden —— Steam 的头像框 avatarFrame 是位于
-   avatarHolder 内、超出 32px 头像盒子的兄弟层，容器裁剪会让头像框整体消失。 */
-/* 只命中头像图片本身（img.avatar），不要用 `img` 泛匹配：
-   头像框图片（avatarFrame 内的 img）也是容器里的 img，给它加圆角会把框的边角裁掉。 */
-.header_CurrentUserAvatar img.avatar,
-.mainmenu_CurrentUserAvatar img.avatar {
-  border-radius: var(--tvdeck-r-s) !important;
-}
-
-/* 佩戴 Steam 头像框时，头像图片保持方角贴合头像框内沿；
-   否则圆角会在方框四角露出黑角（未佩戴头像框的头像仍保持 r-s 圆角）。
-   覆盖两种框结构：通用 avatarFrame 容器，以及好友悬浮资料弹窗里
-   直接作为 avatarHolder 子元素的 miniprofile_Frame 图片。 */
-.avatarHolder:has(.avatarFrame) img.avatar,
-.avatarHolder:has(.miniprofile_Frame) img.avatar {
-  border-radius: 0 !important;
-}
-
-/* 好友悬浮资料弹窗（portal 渲染在页面根下，QAM 与主窗口都会出现）：
-   头像圆角；容器同半径圆角让容器阴影跟随圆角走；img 自带的 box-shadow 去掉
-   （圆角裁剪 + img 阴影叠加时会在头像右侧多出一条重复头像图像的阴影条），容器阴影保留 */
-.miniProfileHover img.avatar,
-.miniProfileHoverInner img.avatar {
-  border-radius: var(--tvdeck-r-m) !important;
-  box-shadow: none !important;
-}
-
-.miniProfileHoverInner .avatarHolder {
-  border-radius: var(--tvdeck-r-m) !important;
-}
-
-.miniProfileHoverInner {
-  border-radius: var(--tvdeck-r-l) !important;
-}

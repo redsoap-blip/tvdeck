@@ -1,0 +1,22 @@
+/* 共享源：shared/avatar-rounded.css（Avatar Corners = Rounded）
+   由 sync-shared.py 生成到两主题 css/options/avatar-rounded.css；
+   同步到 bundle 时 --tvdeck- 自动替换为 --tvrd-。 */
+img.avatar,
+._gFV3re5o_Remainder,
+.miniProfileHover img.avatar,
+.miniProfileHoverInner img.avatar,
+.miniProfileHoverInner .avatarHolder,
+/* 右下角通知（toast）模板里的头像 / 小图：短模板与好友邀请、标准模板 */
+.shorttemplates_ShortLogoDimensions,
+.shorttemplates_ShortLogoDimensions img,
+.notificationcontent_ShortLogoDimensions,
+.notificationcontent_FriendInviteAvatar,
+.notificationcontent_FriendInviteAvatar img,
+.notificationcontent_StandardLogoDimensions,
+.notificationcontent_StandardLogoDimensions img,
+.standardtemplates_ShortLogoDimensions,
+.standardtemplates_ShortLogoDimensions img,
+.standardtemplates_StandardLogoDimensions,
+.standardtemplates_StandardLogoDimensions img {
+  border-radius: var(--tvdeck-r-s) !important;
+}

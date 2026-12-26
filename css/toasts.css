@@ -14,8 +14,8 @@
   background: var(--tvdeck-glass-sheen), var(--tvdeck-glass-thick) !important;
 }
 
+/* 容器只负责裁剪与缩放；圆角由 Avatar Corners 档位（css/options/avatar-*.css）控制 */
 .shorttemplates_ShortTemplate .shorttemplates_ShortLogoDimensions {
-  border-radius: var(--tvdeck-r-s);
   overflow: hidden;
   margin-left: 4px;
   transform: scale(0.85);

@@ -231,8 +231,4 @@
 }
 
 /* ---- 好友头像（与 tvdeck Home Bundle 同步） -------------------------------- */
-
-/* QAM 好友页：头像圆角与游戏详情页好友区保持一致（r-s） */
-.QAMFriendExpanded img.avatar {
-  border-radius: var(--tvdeck-r-s) !important;
-}
+/* 头像圆角统一由 css/avatars.css 的 img.avatar / --tvdeck-avatar-r 控制 */

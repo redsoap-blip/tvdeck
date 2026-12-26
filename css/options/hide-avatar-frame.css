@@ -1,0 +1,7 @@
+/* 共享源：shared/hide-avatar-frame.css（由 sync-shared.py 同步到两主题）
+   Hide Avatar Frame = Yes：隐藏 Steam 自定义头像框（通用 avatarFrame 与好友悬浮弹窗
+   miniprofile_Frame），头像按 Avatar Corners 圆角正常显示，不再按框做方角判定。 */
+.avatarFrame,
+.miniprofile_Frame {
+  display: none !important;
+}

@@ -262,21 +262,4 @@
   overflow: hidden;
 }
 
-/* 游戏详情页好友区：头像用 r-s（与好友卡片 16px/52px 的比例接近），
-   不用 r-m——头像仅 36px，16px 半径占 44% 看起来仍是圆的 */
-._gFV3re5o_GamepadFriendSectionItem img.avatar,
-.appdetailsfriendssection_AvatarAndLabel img.avatar {
-  border-radius: var(--tvdeck-r-s) !important;
-}
-
-/* 好友「最近玩过」折叠网格末尾的 +N 方块：与同排头像同圆角 */
-._gFV3re5o_Remainder {
-  border-radius: var(--tvdeck-r-s) !important;
-}
-
-/* 动态流（游戏活动页「活动」标签）：发帖人/评论者头像也用 r-s 圆角，与好友区/列表一致，
-   覆盖全局 img.avatar 的 50% 圆形；右侧竖条状态指示保持 Steam 原样 */
-.appactivityday_AppActivityDay img.avatar,
-.appactivityday_EventActorAvatar img.avatar {
-  border-radius: var(--tvdeck-r-s) !important;
-}
+/* 好友头像与「最近玩过」+N 方块圆角：规则集中在 css/avatars.css */

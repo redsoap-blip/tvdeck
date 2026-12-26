@@ -40,10 +40,12 @@
 | Focus Sweep（聚焦扫光） | Yes · No | Yes |
 | Background（背景） | Graphite · Black (OLED) · Aurora (tvOS 26) | Graphite |
 | Corner Size（圆角大小） | Standard · Rounder · Squarer | Standard |
+| Avatar Corners（头像圆角） | Native · Rounded · Circle | Rounded |
 | Footer（底栏） | Steam Default · Minimal · Hidden | Steam Default |
 | Keyboard Styling（键盘样式） | Yes · No | Yes |
 | Colors（配色） | 强调色、开关色 | `#0A84FF` / `#30D158` |
 | Hide friends playing（隐藏好友动态） | Yes · No | Yes |
+| Hide Avatar Frame（隐藏自定义头像框） | Yes · No | Yes |
 | Home Card Lift（封面圆角裁剪与浮起） | Yes · No | Yes |
 | Main/QAM Panel Style（主菜单/QAM 面板样式） | tvdeck · Frosted | tvdeck |
 | Context Menu Background（呼出菜单背景） | No Scrim · Native · Blur | Blur |
@@ -53,6 +55,8 @@
 - 最近游戏卡片行固定停靠在屏幕底部，当前聚焦游戏的标签固定显示在卡片上方并隐藏「Recent Games」页头（均无开关）。
 - 封面卡片始终保留圆角与裁剪（半径由 `Corner Size` 控制）；`Home Card Lift` 开启时叠加浮起外观（玻璃底、休止/聚焦阴影与聚焦提亮）并去掉四边亮光（含 Steam 原生聚焦 2px 白框），关闭后恢复 Steam 原生描边与聚焦白框；焦点缩放与视差由 `Focus Effect` 控制；封面聚焦扫光由独立开关 `Focus Sweep` 控制：`Yes`（默认）为 Steam 原生扫光，`No` 为关闭扫光。
 - `Corner Size` 统一缩放界面圆角：`Standard` 为默认半径，`Rounder` 更圆，`Squarer` 更方；影响按钮、面板、菜单、开关、键盘按键、封面卡片等使用圆角变量的元素。
+- `Avatar Corners` 统一控制所有头像圆角（含好友列表、详情页、QAM、动态流、好友悬浮弹窗与右下角通知）：`Native` 不覆盖、走 Steam 原生；`Rounded` 为 `Corner Size` 的小圆角；`Circle` 为圆形。
+- `Hide Avatar Frame` 默认 `Yes` 隐藏 Steam 自定义头像框（含好友悬浮弹窗内的头像框），头像按 `Avatar Corners` 正常显示；`No` 显示头像框。
 - Steam 菜单与快捷访问是独立的覆盖窗口，无法模糊其后的游戏画面，因此使用不透明玻璃底色。
 - 主题不设置任何字体栈，文字沿用 Steam 自身字体，把字体控制权留给字体插件。
 - 非官方粉丝主题，与 Apple、Valve 无关联。

@@ -1,0 +1,22 @@
+/* ==========================================================================
+   头像公共规则（共享源：shared/avatars.css）
+   由 sync-shared.py 生成到两主题各自的 css/avatars.css（bundle 自动替换变量前缀）。
+   --------------------------------------------------------------------------
+   头像圆角档位由 Avatar Corners 滑杆控制，滑杆直接注入对应的 option CSS：
+   - Native ：不注入任何头像圆角覆盖，完全走 Steam 原生；
+   - Rounded：注入 css/options/avatar-rounded.css（r-s 圆角）；
+   - Circle ：注入 css/options/avatar-circle.css（50% 圆形）。
+   本文件只放与档位无关的常驻规则。
+   ========================================================================== */
+
+/* 好友悬浮资料弹窗（portal 渲染在页面根下，QAM 与主窗口都会出现）：
+   img 自带的 box-shadow 去掉（圆角裁剪 + img 阴影叠加时会在头像右侧多出一条重复头像图像的
+   阴影条）；弹窗面板圆角保持主题 r-l。 */
+.miniProfileHover img.avatar,
+.miniProfileHoverInner img.avatar {
+  box-shadow: none !important;
+}
+
+.miniProfileHoverInner {
+  border-radius: var(--tvdeck-r-l) !important;
+}

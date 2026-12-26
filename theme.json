@@ -1,6 +1,6 @@
 {
   "name": "tvdeck",
-  "version": "1.1.37",
+  "version": "1.1.38",
   "manifest_version": 9,
   "tabs": {
     "all": [
@@ -24,6 +24,7 @@
   },
   "inject": {
     "css/tokens.css": [],
+    "css/avatars.css": [],
     "css/controls.css": [],
     "css/toasts.css": [],
     "css/shell.css": [
@@ -189,6 +190,16 @@
         "No": {}
       }
     },
+    "Hide Avatar Frame": {
+      "type": "checkbox",
+      "default": "Yes",
+      "values": {
+        "Yes": {
+          "css/options/hide-avatar-frame.css": []
+        },
+        "No": {}
+      }
+    },
     "Home Card Lift": {
       "type": "checkbox",
       "default": "Yes",
@@ -251,6 +262,19 @@
           "--tvdeck-r-key": [
             "14px"
           ]
+        }
+      }
+    },
+    "Avatar Corners": {
+      "type": "slider",
+      "default": "Rounded",
+      "values": {
+        "Native": {},
+        "Rounded": {
+          "css/options/avatar-rounded.css": []
+        },
+        "Circle": {
+          "css/options/avatar-circle.css": []
         }
       }
     },
