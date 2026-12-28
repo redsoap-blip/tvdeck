@@ -51,6 +51,7 @@ The folder name must stay `tvdeck`: CSS Loader serves theme files by folder name
 | Context Menu Background | No Scrim · Native · Blur | Blur |
 | Main/QAM Dim | Yes · No | Yes |
 | Main/QAM Blur | Yes · No | Yes |
+| Main/QAM Panel Blur | Yes · No | Yes |
 
 ## Notes
 
@@ -60,7 +61,10 @@ The folder name must stay `tvdeck`: CSS Loader serves theme files by folder name
 - `Avatar Corners` controls the corner radius of all avatars (friend lists, game details, QAM, activity feed, friend hover popup and bottom-right notifications): `Native` leaves Steam's native look untouched, `Rounded` uses the `Corner Size` small radius, `Circle` makes them round.
 - `Hide Avatar Frame` defaults to `Yes` and hides Steam custom avatar frames (including those in the friend hover popup), with avatars following `Avatar Corners`; `No` shows the frames.
 - `Main/QAM Panel Transparency` controls the panel surface opacity of the Main Menu, in-game navigation/App columns and QAM: `Yes` applies a semi-transparent grey background `rgba(52,52,58,0.62)` and `No` keeps the opaque panel surface. This toggle only changes the panel's own background opacity, without adding backdrop blur.
-- `Main/QAM Dim` and `Main/QAM Blur` independently control the dim and blur of the main-window backdrop layer shown when opening the Main Menu or Quick Access Menu (both menus share it, pure CSS): both default to `Yes` (native `rgba(0,0,0,0.7)` dim + `blur(8px)`). Setting `Main/QAM Dim` to `No` removes the dim while keeping blur, setting `Main/QAM Blur` to `No` removes the blur while keeping dim, and setting both to `No` removes both. System-level in-game blur (gamescope blur) is not affected by these toggles.
+- `Main/QAM Dim` and `Main/QAM Blur` independently control the dim and blur of the main-window backdrop layer shown when opening the Main Menu or Quick Access Menu (both menus share it, pure CSS): both default to `Yes` (native `rgba(0,0,0,0.7)` dim + `blur(8px)`). Setting `Main/QAM Dim` to `No` removes the dim while keeping blur, setting `Main/QAM Blur` to `No` removes the blur while keeping dim, and setting both to `No` removes both. These two toggles only cover that CSS backdrop layer; the system-level blur behind the panels (gamescope blur) is controlled by `Main/QAM Panel Blur`.
+- `Main/QAM Panel Blur` controls gamescope compositor blur behind the panels: with `Yes`, blur is kept on whenever the Main Menu or QAM is open (the toggle supplies it for QAM), and it is turned off again when both are closed; with `No`, blur is turned off immediately and native requests are intercepted so reopening the Main Menu cannot turn it back on. Blur is shared globally and shows through both Main and QAM; **it is only visible when a game is running and provides a game image to blur, not on the Big Picture home itself**.
+- `Main/QAM Panel Blur` relies on the `panel-blur-hook.mjs` shipped with the theme: after installing it, open a terminal on the target device, enter the enabled theme folder (`~/homebrew/themes/tvdeck` or `~/homebrew/themes/tvdeck-home-bundle`), and run `node panel-blur-hook.mjs`. The hook injects once and exits; it does no background polling. Run it again after Steam restarts or the SP page reloads. Without the hook, the toggle does not take over and blur stays native.
+- The hook is event-driven with no background polling: menu open/close is detected by wrapping `MenuStore`'s `OpenSideMenu` / `CloseSideMenus`, and the toggle by observing CSS Loader add/remove `<style class="css-loader-style">`. The `Yes` / `No` values each inject marker-only CSS (`:root { --tvdeck-panel-blur: 1 }` / `0`, no visual change) for the hook to read; if the marker is unavailable, the hook does not interfere.
 - The Steam menu and Quick Access are separate overlay windows and cannot blur the game behind them, so they use
   opaque glass.
 - The theme sets no font stacks; text keeps Steam's own fonts so font plugins stay in control.
