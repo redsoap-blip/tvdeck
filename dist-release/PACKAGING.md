@@ -7,7 +7,7 @@ This file describes how to build and check the release archive. It does not desc
 The zip must contain a single top-level folder named `tvdeck`, not loose files:
 
 ```
-tvdeck-1.1.39.zip
+tvdeck-1.1.40.zip
 └── tvdeck/
     ├── theme.json
     ├── LICENSE
@@ -38,9 +38,8 @@ tvdeck-1.1.39.zip
             ├── avatar-circle.css
             ├── hide-avatar-frame.css
             ├── focus-sweep-off.css
-            ├── main-qam-scrim-no-blur.css
-            ├── main-qam-scrim-no-dim.css
-            └── main-qam-scrim-off.css
+            ├── main-qam-dim-off.css
+            └── main-qam-blur-off.css
 ```
 
 `theme.json` lists every CSS file that is injected, so the archive must contain all files referenced under `inject` and `patches`. Do not rename or flatten `css/options/`.
@@ -62,7 +61,7 @@ tvdeck/
 
 ## File name
 
-`tvdeck-1.1.39.zip` — theme name plus the `version` value from `theme.json`.
+`tvdeck-1.1.40.zip` — theme name plus the `version` value from `theme.json`.
 
 ## Must be included
 
@@ -94,7 +93,7 @@ Run from the parent directory of the theme, so the zip root is the folder itself
 
 ```
 cd "$HOME/homebrew/themes"      # <themes-dir>: the parent folder of tvdeck/
-zip -r tvdeck-1.1.39.zip tvdeck \
+zip -r tvdeck-1.1.40.zip tvdeck \
   -x "tvdeck/config_USER.json" \
   -x "tvdeck/README.md" \
   -x "tvdeck/README.en.md" \
@@ -110,7 +109,7 @@ zip -r tvdeck-1.1.39.zip tvdeck \
 Then verify the contents before release:
 
 ```
-unzip -l tvdeck-1.1.39.zip
+unzip -l tvdeck-1.1.40.zip
 ```
 
 The first path component of every entry must be `tvdeck/`.
@@ -125,7 +124,7 @@ CSS Loader installs themes under `~/homebrew/themes/<folder>`. Unzipping the arc
 
 ## Pre-release checklist (manual)
 
-- [ ] `theme.json` parses as JSON; `name` is `tvdeck`, `version` is `1.1.39`, `manifest_version` is `9`, `author` is `Honchane`, and `id` is unchanged.
+- [ ] `theme.json` parses as JSON; `name` is `tvdeck`, `version` is `1.1.40`, `manifest_version` is `9`, `author` is `Honchane`, and `id` is unchanged.
 - [ ] Every path in `inject` and every patch value path exists inside the zip.
 - [ ] `config_USER.json` is absent from the zip.
 - [ ] Zip has a single top-level `tvdeck/` folder and no sibling theme folder.
@@ -136,14 +135,14 @@ CSS Loader installs themes under `~/homebrew/themes/<folder>`. Unzipping the arc
 - [ ] Check the always-on above-card label: header hidden, label above the card, first row not covered; the label sits above the docked row, nothing clipped.
 - [ ] Check `Hide friends playing` on and off on portrait cards.
 - [ ] Confirm default options match the README table.
-- [ ] `Main/QAM Panel Style` defaults to `tvdeck`; `Frosted` injects `css/options/panel-frosted-glass.css` on `sp`, `menu`, `qam`.
+- [ ] `Main/QAM Panel Transparency` is a checkbox defaulting to `No`; `Yes` injects `css/options/panel-frosted-glass.css` on `sp`, `menu`, `qam`.
 - [ ] `Context Menu Background` defaults to `Blur`; `Native` and `No Scrim` inject their `css/options/context-menu-bg-*.css` files.
 - [ ] Font check: `grep -rn font-family css/` returns nothing; no font file is present in the zip, so Decky's font plugin keeps control.
 - [ ] `Home Card Lift` defaults to `Yes` and injects `css/home-card-lift.css` on `sp`; with `No` the lift styling is gone but rounded corners/clipping remain (from `css/home.css`, radius via `--tvdeck-card-r`) and Steam's default focus outline shows.
 - [ ] `Corner Size` defaults to `Standard`; `Rounder` and `Squarer` override `--tvdeck-r-xs/s/m/l/xl`, `--tvdeck-r-key` and `--tvdeck-card-r`, and no radius literals remain in controls.css, qam.css, keyboard.css or the collapsed main menu row.
 - [ ] Check against the current Steam client on the test device; do not claim a specific Steam version in the README.
-- [ ] `Main/QAM Scrim` defaults to `Native`; `No Blur`, `No Dim` and `Off` inject `css/options/main-qam-scrim-*.css` on `sp`.
-- [ ] Zip holds exactly 30 files (theme.json + LICENSE + 28 CSS) and only the folders `tvdeck/`, `tvdeck/css/`, `tvdeck/css/options/`.
+- [ ] `Main/QAM Dim` and `Main/QAM Blur` are checkboxes defaulting to `Yes`; their `No` values inject `css/options/main-qam-dim-off.css` and `css/options/main-qam-blur-off.css` respectively on `sp`.
+- [ ] Zip holds exactly 29 files (theme.json + LICENSE + 27 CSS) and only the folders `tvdeck/`, `tvdeck/css/`, `tvdeck/css/options/`.
 - [ ] Zip contains no `README.md` and no `screenshots/` entry (install-only package).
 - [ ] Screenshots in the repository are current; they are referenced by the repo README only.
 - [ ] Confirm the MIT licence text and the upstream copyright notice (`Copyright (c) 2026 tvOS Deck contributors`) are present in the zip.

@@ -1,4 +1,4 @@
-/* Main/QAM Panel Style · Frosted：中性灰半透明面板
+/* Main/QAM Panel Transparency · Yes：中性灰半透明面板
    主菜单/QAM/游戏内菜单都是独立窗口，无法对后方画面做背景模糊，
    因此只保留半透明底色。 */
 .mainmenu_Menu,

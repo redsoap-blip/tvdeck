@@ -1,6 +1,6 @@
 {
   "name": "tvdeck",
-  "version": "1.1.39",
+  "version": "1.1.40",
   "manifest_version": 9,
   "tabs": {
     "all": [
@@ -278,18 +278,18 @@
         }
       }
     },
-    "Main/QAM Panel Style": {
-      "type": "slider",
-      "default": "tvdeck",
+    "Main/QAM Panel Transparency": {
+      "type": "checkbox",
+      "default": "No",
       "values": {
-        "tvdeck": {},
-        "Frosted": {
+        "Yes": {
           "css/options/panel-frosted-glass.css": [
             "sp",
             "menu",
             "qam"
           ]
-        }
+        },
+        "No": {}
       }
     },
     "Context Menu Background": {
@@ -313,23 +313,25 @@
         "Blur": {}
       }
     },
-    "Main/QAM Scrim": {
-      "type": "slider",
-      "default": "Native",
+    "Main/QAM Dim": {
+      "type": "checkbox",
+      "default": "Yes",
       "values": {
-        "Native": {},
-        "No Blur": {
-          "css/options/main-qam-scrim-no-blur.css": [
+        "Yes": {},
+        "No": {
+          "css/options/main-qam-dim-off.css": [
             "sp"
           ]
-        },
-        "No Dim": {
-          "css/options/main-qam-scrim-no-dim.css": [
-            "sp"
-          ]
-        },
-        "Off": {
-          "css/options/main-qam-scrim-off.css": [
+        }
+      }
+    },
+    "Main/QAM Blur": {
+      "type": "checkbox",
+      "default": "Yes",
+      "values": {
+        "Yes": {},
+        "No": {
+          "css/options/main-qam-blur-off.css": [
             "sp"
           ]
         }
