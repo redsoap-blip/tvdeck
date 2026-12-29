@@ -7,11 +7,10 @@ This file describes how to build and check the release archive. It does not desc
 The zip must contain a single top-level folder named `tvdeck`, not loose files:
 
 ```
-tvdeck-1.1.41.zip
+tvdeck-1.1.42.zip
 └── tvdeck/
     ├── theme.json
     ├── LICENSE
-    ├── panel-blur-hook.mjs
     └── css/
         ├── tokens.css
         ├── avatars.css
@@ -41,8 +40,6 @@ tvdeck-1.1.41.zip
             ├── focus-sweep-off.css
             ├── main-qam-dim-off.css
             ├── main-qam-blur-off.css
-            ├── panel-blur-on.css
-            └── panel-blur-off.css
 ```
 
 `theme.json` lists every CSS file that is injected, so the archive must contain all files referenced under `inject` and `patches`. Do not rename or flatten `css/options/`.
@@ -64,17 +61,16 @@ tvdeck/
 
 ## File name
 
-`tvdeck-1.1.41.zip` — theme name plus the `version` value from `theme.json`.
+`tvdeck-1.1.42.zip` — theme name plus the `version` value from `theme.json`.
 
 ## Must be included
 
 - `theme.json` (manifest, patches, id, author, version).
-- `panel-blur-hook.mjs` (manual one-shot page-hook injector; CSS Loader does not execute it).
 - `LICENSE` carrying the upstream MIT text and copyright notice (MIT requires the licence text to travel with the distributed files). The modification statement is documented in the README, not inside `LICENSE`.
 - Every file under `css/` and `css/options/` referenced by `theme.json`.
 - No font assets and no `font-family` declarations: typography is left to Steam and to Decky's font plugin.
 
-This yields exactly 32 files: `theme.json` + `LICENSE` + 29 CSS files + `panel-blur-hook.mjs`. The archive is an install-only package for CSS Loader.
+This yields exactly 29 files: `theme.json` + `LICENSE` + 27 CSS files. The archive is an install-only package for CSS Loader.
 
 ## Must be excluded
 
@@ -97,7 +93,7 @@ Run from the parent directory of the theme, so the zip root is the folder itself
 
 ```
 cd "$HOME/homebrew/themes"      # <themes-dir>: the parent folder of tvdeck/
-zip -r tvdeck-1.1.41.zip tvdeck \
+zip -r tvdeck-1.1.42.zip tvdeck \
   -x "tvdeck/config_USER.json" \
   -x "tvdeck/README.md" \
   -x "tvdeck/README.en.md" \
@@ -113,7 +109,7 @@ zip -r tvdeck-1.1.41.zip tvdeck \
 Then verify the contents before release:
 
 ```
-unzip -l tvdeck-1.1.41.zip
+unzip -l tvdeck-1.1.42.zip
 ```
 
 The first path component of every entry must be `tvdeck/`.
@@ -128,7 +124,7 @@ CSS Loader installs themes under `~/homebrew/themes/<folder>`. Unzipping the arc
 
 ## Pre-release checklist (manual)
 
-- [ ] `theme.json` parses as JSON; `name` is `tvdeck`, `version` is `1.1.41`, `manifest_version` is `9`, `author` is `Honchane`, and `id` is unchanged.
+- [ ] `theme.json` parses as JSON; `name` is `tvdeck`, `version` is `1.1.42`, `manifest_version` is `9`, `author` is `Honchane`, and `id` is unchanged.
 - [ ] Every path in `inject` and every patch value path exists inside the zip.
 - [ ] `config_USER.json` is absent from the zip.
 - [ ] Zip has a single top-level `tvdeck/` folder and no sibling theme folder.
@@ -146,8 +142,7 @@ CSS Loader installs themes under `~/homebrew/themes/<folder>`. Unzipping the arc
 - [ ] `Corner Size` defaults to `Standard`; `Rounder` and `Squarer` override `--tvdeck-r-xs/s/m/l/xl`, `--tvdeck-r-key` and `--tvdeck-card-r`, and no radius literals remain in controls.css, qam.css, keyboard.css or the collapsed main menu row.
 - [ ] Check against the current Steam client on the test device; do not claim a specific Steam version in the README.
 - [ ] `Main/QAM Dim` and `Main/QAM Blur` are checkboxes defaulting to `Yes`; their `No` values inject `css/options/main-qam-dim-off.css` and `css/options/main-qam-blur-off.css` respectively on `sp`.
-- [ ] `Main/QAM Panel Blur` is a checkbox defaulting to `Yes`; `Yes` injects `css/options/panel-blur-on.css` (`:root{--tvdeck-panel-blur:1}`) and `No` injects `css/options/panel-blur-off.css` (`:root{--tvdeck-panel-blur:0}`), both on `sp`, marker-only with no visual change. The zip includes `panel-blur-hook.mjs`, which users must run manually; it is event-driven and performs no background polling.
-- [ ] Zip holds exactly 32 files (theme.json + LICENSE + 29 CSS + panel-blur-hook.mjs) and only the folders `tvdeck/`, `tvdeck/css/`, `tvdeck/css/options/`.
+- [ ] Zip holds exactly 29 files (theme.json + LICENSE + 27 CSS) and only the folders `tvdeck/`, `tvdeck/css/`, `tvdeck/css/options/`.
 - [ ] Zip contains no `README.md` and no `screenshots/` entry (install-only package).
 - [ ] Screenshots in the repository are current; they are referenced by the repo README only.
 - [ ] Confirm the MIT licence text and the upstream copyright notice (`Copyright (c) 2026 tvOS Deck contributors`) are present in the zip.

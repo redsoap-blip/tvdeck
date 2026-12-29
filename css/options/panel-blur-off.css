@@ -1,4 +1,0 @@
-/* Main/QAM Panel Blur · No：纯状态标记，不改任何外观。
-   页面钩子用 MutationObserver 监听 CSS Loader 注入/移除 <style class="css-loader-style">，
-   变化时读这个变量判断开关档位（1 = Yes / 0 = No / 读不到 = 不干预），因此不需要任何轮询。 */
-:root { --tvdeck-panel-blur: 0; }
