@@ -1,4 +1,5 @@
-/* Main/QAM Panel Transparency · Yes：中性灰半透明面板
+/* Main/QAM Panel Transparency · 10%–100%：中性灰半透明面板
+   透明度由 --tvdeck-panel-alpha 控制：10%→0.962，…，100%→0.62（即原 Yes）。
    主菜单/QAM/游戏内菜单都是独立窗口，无法对后方画面做背景模糊，
    因此只保留半透明底色。 */
 .mainmenu_Menu,
@@ -6,5 +7,5 @@
 ._xfZ18oWU_NavigationColumn,
 ._xfZ18oWU_AppColumn,
 ._xfZ18oWU_AppColumn._xfZ18oWU_FocusedColumn {
-  background: rgba(52, 52, 58, 0.62) !important;
+  background: rgba(52, 52, 58, var(--tvdeck-panel-alpha, 0.62)) !important;
 }

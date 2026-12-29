@@ -47,7 +47,7 @@
 | Hide friends playing（隐藏好友动态） | Yes · No | Yes |
 | Hide Avatar Frame（隐藏自定义头像框） | Yes · No | Yes |
 | Home Card Lift（封面圆角裁剪与浮起） | Yes · No | Yes |
-| Main/QAM Panel Transparency（主菜单/QAM 面板半透明） | Yes · No | No |
+| Main/QAM Panel Transparency（主菜单/QAM 面板透明度） | 11 档无文字滑杆（Native → 最透明） | 最左端 Native |
 | Context Menu Background（呼出菜单背景） | No Scrim · Native · Blur | Blur |
 | Main/QAM Dim（主菜单/QAM 背景暗化） | Yes · No | Yes |
 | Main/QAM Blur（主菜单/QAM 背景模糊） | Yes · No | Yes |
@@ -59,7 +59,7 @@
 - `Corner Size` 统一缩放界面圆角：`Standard` 为默认半径，`Rounder` 更圆，`Squarer` 更方；影响按钮、面板、菜单、开关、键盘按键、封面卡片等使用圆角变量的元素。
 - `Avatar Corners` 统一控制所有头像圆角（含好友列表、详情页、QAM、动态流、好友悬浮弹窗与右下角通知）：`Native` 不覆盖、走 Steam 原生；`Rounded` 为 `Corner Size` 的小圆角；`Circle` 为圆形。
 - `Hide Avatar Frame` 默认 `Yes` 隐藏 Steam 自定义头像框（含好友悬浮弹窗内的头像框），头像按 `Avatar Corners` 正常显示；`No` 显示头像框。
-- `Main/QAM Panel Transparency` 控制主菜单、游戏内导航列/App 列与 QAM 面板的半透明底色：`Yes` 注入半透明灰底 `rgba(52,52,58,0.62)`，`No` 保留面板不透明底色（默认 `No`）。本开关只管面板自身底色透明度，不含背景模糊。
+- `Main/QAM Panel Transparency` 以 11 档无文字滑杆（与 Steam 音量滑杆同样不显示档位文字）控制主菜单、游戏内导航列/App 列与 QAM 面板的底色透明度：最左端保留 Steam 原生不透明底色（默认），向右逐档线性递增透明度，最右端为原 `Yes` 的 `rgba(52,52,58,0.62)`（alpha 从 0.962 到 0.62）。本滑杆只管面板自身底色透明度，不含背景模糊。
 - `Main/QAM Dim` 与 `Main/QAM Blur` 分别独立控制呼出主菜单（Main）或快捷访问（QAM）时主窗口背景遮罩的暗化与模糊（两个菜单同时生效、纯 CSS 实现）：默认均为 `Yes`（原生 `rgba(0,0,0,0.7)` 暗化 + `blur(8px)`）；`Main/QAM Dim` 设为 `No` 去暗化留模糊，`Main/QAM Blur` 设为 `No` 去模糊留暗化，两者都设为 `No` 则暗化与模糊皆无。这两个开关只管主窗口遮罩这一层 CSS。
 - Steam 菜单与快捷访问是独立的覆盖窗口，无法模糊其后的游戏画面，因此使用不透明玻璃底色。
 - 主题不设置任何字体栈，文字沿用 Steam 自身字体，把字体控制权留给字体插件。

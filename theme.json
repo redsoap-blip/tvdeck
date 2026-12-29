@@ -1,6 +1,6 @@
 {
   "name": "tvdeck",
-  "version": "1.1.42",
+  "version": "1.1.43",
   "manifest_version": 9,
   "tabs": {
     "all": [
@@ -279,17 +279,140 @@
       }
     },
     "Main/QAM Panel Transparency": {
-      "type": "checkbox",
-      "default": "No",
+      "type": "slider",
+      "default": "\u200B",
       "values": {
-        "Yes": {
+        "\u200B": {},
+        "\u200B\u200B": {
+          "--tvdeck-panel-alpha": [
+            "0.962",
+            "sp",
+            "menu",
+            "qam"
+          ],
           "css/options/panel-frosted-glass.css": [
             "sp",
             "menu",
             "qam"
           ]
         },
-        "No": {}
+        "\u200B\u200B\u200B": {
+          "--tvdeck-panel-alpha": [
+            "0.924",
+            "sp",
+            "menu",
+            "qam"
+          ],
+          "css/options/panel-frosted-glass.css": [
+            "sp",
+            "menu",
+            "qam"
+          ]
+        },
+        "\u200B\u200B\u200B\u200B": {
+          "--tvdeck-panel-alpha": [
+            "0.886",
+            "sp",
+            "menu",
+            "qam"
+          ],
+          "css/options/panel-frosted-glass.css": [
+            "sp",
+            "menu",
+            "qam"
+          ]
+        },
+        "\u200B\u200B\u200B\u200B\u200B": {
+          "--tvdeck-panel-alpha": [
+            "0.848",
+            "sp",
+            "menu",
+            "qam"
+          ],
+          "css/options/panel-frosted-glass.css": [
+            "sp",
+            "menu",
+            "qam"
+          ]
+        },
+        "\u200B\u200B\u200B\u200B\u200B\u200B": {
+          "--tvdeck-panel-alpha": [
+            "0.81",
+            "sp",
+            "menu",
+            "qam"
+          ],
+          "css/options/panel-frosted-glass.css": [
+            "sp",
+            "menu",
+            "qam"
+          ]
+        },
+        "\u200B\u200B\u200B\u200B\u200B\u200B\u200B": {
+          "--tvdeck-panel-alpha": [
+            "0.772",
+            "sp",
+            "menu",
+            "qam"
+          ],
+          "css/options/panel-frosted-glass.css": [
+            "sp",
+            "menu",
+            "qam"
+          ]
+        },
+        "\u200B\u200B\u200B\u200B\u200B\u200B\u200B\u200B": {
+          "--tvdeck-panel-alpha": [
+            "0.734",
+            "sp",
+            "menu",
+            "qam"
+          ],
+          "css/options/panel-frosted-glass.css": [
+            "sp",
+            "menu",
+            "qam"
+          ]
+        },
+        "\u200B\u200B\u200B\u200B\u200B\u200B\u200B\u200B\u200B": {
+          "--tvdeck-panel-alpha": [
+            "0.696",
+            "sp",
+            "menu",
+            "qam"
+          ],
+          "css/options/panel-frosted-glass.css": [
+            "sp",
+            "menu",
+            "qam"
+          ]
+        },
+        "\u200B\u200B\u200B\u200B\u200B\u200B\u200B\u200B\u200B\u200B": {
+          "--tvdeck-panel-alpha": [
+            "0.658",
+            "sp",
+            "menu",
+            "qam"
+          ],
+          "css/options/panel-frosted-glass.css": [
+            "sp",
+            "menu",
+            "qam"
+          ]
+        },
+        "\u200B\u200B\u200B\u200B\u200B\u200B\u200B\u200B\u200B\u200B\u200B": {
+          "--tvdeck-panel-alpha": [
+            "0.62",
+            "sp",
+            "menu",
+            "qam"
+          ],
+          "css/options/panel-frosted-glass.css": [
+            "sp",
+            "menu",
+            "qam"
+          ]
+        }
       }
     },
     "Context Menu Background": {
