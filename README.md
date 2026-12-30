@@ -54,7 +54,7 @@
 
 ## 说明
 
-- 最近游戏卡片行固定停靠在屏幕底部，当前聚焦游戏的标签固定显示在卡片上方并隐藏「Recent Games」页头（均无开关）。
+- 最近游戏卡片行固定停靠在屏幕底部，当前聚焦游戏的标签固定显示在卡片上方并隐藏「Recent Games」页头；用 CSS 隐藏其下方的主页 TabbedContent 区域，只做视觉屏蔽，不拦截「下」键或修改手柄导航焦点。
 - 封面卡片始终保留圆角与裁剪（半径由 `Corner Size` 控制）；`Home Card Lift` 开启时叠加浮起外观（玻璃底、休止/聚焦阴影与聚焦提亮）并去掉四边亮光（含 Steam 原生聚焦 2px 白框），关闭后恢复 Steam 原生描边与聚焦白框；焦点缩放与视差由 `Focus Effect` 控制；封面聚焦扫光由独立开关 `Focus Sweep` 控制：`Yes`（默认）为 Steam 原生扫光，`No` 为关闭扫光。
 - `Corner Size` 统一缩放界面圆角：`Standard` 为默认半径，`Rounder` 更圆，`Squarer` 更方；影响按钮、面板、菜单、开关、键盘按键、封面卡片等使用圆角变量的元素。
 - `Avatar Corners` 统一控制所有头像圆角（含好友列表、详情页、QAM、动态流、好友悬浮弹窗与右下角通知）：`Native` 不覆盖、走 Steam 原生；`Rounded` 为 `Corner Size` 的小圆角；`Circle` 为圆形。

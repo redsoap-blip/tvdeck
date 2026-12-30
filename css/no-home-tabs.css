@@ -1,5 +1,5 @@
-/* 隐藏首页（Big Picture）里「最近游戏」之外的其它货架（TabbedContent）。 */
-
+/* Visual-only hiding, matching Switch Like Home: remove the lower home area
+   from view without changing descendants' focus/navigation behavior. */
 .gamepadpage_GamepadPage .gamepadhome_TabbedContent {
   display: none;
 }
