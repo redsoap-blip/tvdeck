@@ -1,5 +1,10 @@
-/* Visual-only hiding, matching Switch Like Home: remove the lower home area
-   from view without changing descendants' focus/navigation behavior. */
+/* Hide the lower home area. */
 .gamepadpage_GamepadPage .gamepadhome_TabbedContent {
   display: none;
+}
+
+/* CSS Loader's Nav Patch checks the candidate's own display value. */
+.gamepadpage_GamepadPage .gamepadhome_TabbedContent [tabindex],
+.gamepadpage_GamepadPage .gamepadhome_TabbedContent .Focusable {
+  display: none !important;
 }
