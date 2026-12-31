@@ -5,7 +5,11 @@
    Kein blauer Rahmen, kein Blinken.
    ========================================================================== */
 
-/* 焦点环（focusring_FocusRing）不覆写任何样式，完全交给 Steam 原生规则与原生动画。 */
+/* Steam 把焦点轮廓画在独立的 focusring_FocusRing 上；仅给轮廓补主题圆角，
+   描边宽度、颜色、外扩距离和动画继续沿用 Steam 原生。与 Home Bundle rounded.css 对齐。 */
+.focusring_FocusRing {
+  border-radius: var(--tvdeck-r-m) !important;
+}
 
 /* --------------------------------------------------------------------------
    Buttons

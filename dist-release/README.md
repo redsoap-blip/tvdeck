@@ -44,7 +44,7 @@ Shots taken at 3840×2160 with default options on a 16:9 setup. They live in the
 ## Installation
 
 1. Install **Decky Loader** and then the **CSS Loader** plugin from Decky's plugin store.
-2. Download the release archive (`tvdeck-1.1.45.zip`) and extract it so that the folder is named `tvdeck`.
+2. Download the release archive (`tvdeck-1.1.46.zip`) and extract it so that the folder is named `tvdeck`.
    The archive is an install-only package (`theme.json`, `LICENSE`, `css/`); it contains no README or screenshots.
 3. Copy that folder to `~/homebrew/themes/tvdeck`.
    The final path should be `~/homebrew/themes/tvdeck/theme.json`.
@@ -79,7 +79,7 @@ The recent-games row is always docked at the bottom, and the focused game's labe
 
 tvdeck is derived from [**tvOS Deck**](https://github.com/zoyekerako/tvos-deck) by **K€YOZ** (upstream version 1.1.0). The main differences in this build:
 
-| Area | tvOS Deck (upstream) | tvdeck 1.1.45 |
+| Area | tvOS Deck (upstream) | tvdeck 1.1.46 |
 | --- | --- | --- |
 | Option labels | Partly Chinese (`跟随系统字体`, `隐藏好友正在游玩`) | All labels in English |
 | Font control | Bundled SF Pro / Inter | No font stacks; text keeps Steam's fonts |

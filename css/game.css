@@ -246,6 +246,11 @@
   overflow: hidden;
 }
 
+/* 底部动态输入框在 Steam 中是独立 textarea，不属于 gamepaddialog_BasicTextInput。 */
+textarea[placeholder="将此游戏介绍给您的好友…"] {
+  border-radius: var(--tvdeck-r-s) !important;
+}
+
 /* 游戏详情页：好友区（正在玩 / 最近玩过）与头像 */
 .appdetailsfriendssection_FriendsSectionPlayingNow,
 .appdetailsfriendssection_RecentlyPlayedFriends,
