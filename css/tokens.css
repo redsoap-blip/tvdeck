@@ -26,6 +26,8 @@
   /* ---- Hintergrund ------------------------------------------------------ */
   --tvdeck-wallpaper: radial-gradient(120% 85% at 50% -12%, #3a3a3e 0%, #1c1c1f 34%, #0a0a0b 68%, #000 100%);
   --tvdeck-wallpaper-base: #000;
+  --tvdeck-home-bg-scale: 1;   /* Startseiten-Hintergrundbild (Option „Home Background Zoom“) */
+  --tvdeck-home-bg-y: 0vh;     /* vertikaler Versatz des Hintergrundbilds („Home Background Vertical Offset“) */
 
   /* ---- Glas / Materialien ------------------------------------------------ */
   --tvdeck-blur: 34px;

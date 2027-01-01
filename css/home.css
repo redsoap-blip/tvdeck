@@ -161,6 +161,12 @@
 
 .gamepadhomerecentgames_RecentGamesBackgroundImages .gamepadhomerecentgames_RecentGamesBackground {
   animation: none !important;
+  /* Option „Home Background Zoom“: nur die Bild-Hülle skalieren, nicht das
+     img selbst – dessen transform steuert die native Wechsel-Animation.
+     Die individuelle scale-Eigenschaft kollidiert nicht mit transform. */
+  scale: var(--tvdeck-home-bg-scale);
+  /* Option „Home Background Vertical Offset“: negativ = nach oben, positiv = nach unten */
+  translate: 0 var(--tvdeck-home-bg-y);
 }
 
 .gamepadhomerecentgames_RecentGamesBackgroundContainer,

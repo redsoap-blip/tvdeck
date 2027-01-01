@@ -1,0 +1,4 @@
+/* Home Background Alignment: Stretch (fill without preserving aspect ratio). */
+.gamepadhomerecentgames_RecentGamesBackgroundImages .gamepadhomerecentgames_RecentGamesBackgroundImage {
+  object-fit: fill;
+}

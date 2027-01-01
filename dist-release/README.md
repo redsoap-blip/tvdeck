@@ -44,7 +44,7 @@ Shots taken at 3840×2160 with default options on a 16:9 setup. They live in the
 ## Installation
 
 1. Install **Decky Loader** and then the **CSS Loader** plugin from Decky's plugin store.
-2. Download the release archive (`tvdeck-1.1.46.zip`) and extract it so that the folder is named `tvdeck`.
+2. Download the release archive (`tvdeck-1.1.47.zip`) and extract it so that the folder is named `tvdeck`.
    The archive is an install-only package (`theme.json`, `LICENSE`, `css/`); it contains no README or screenshots.
 3. Copy that folder to `~/homebrew/themes/tvdeck`.
    The final path should be `~/homebrew/themes/tvdeck/theme.json`.
@@ -60,6 +60,9 @@ Keep the extracted folder named `tvdeck`, because theme assets are served by fol
 | Focus Effect | Apple TV (Parallax) · Subtle · Off | Apple TV (Parallax) | Controls card/focus scaling and parallax. `Subtle` reduces the scale and removes parallax; `Off` disables scaling and parallax. |
 | Focus Sweep | Yes · No | Yes | Toggle for the cover focus sheen. `Yes` uses Steam's native diagonal sweep (no CSS override); `No` disables the sweep while keeping scale, parallax and shadows. |
 | Background | Graphite · Black (OLED) · Aurora (tvOS 26) | Graphite | `Black (OLED)` uses pure black; `Aurora` adds layered blue/green radial gradients over a near-black base. |
+| Home Background Zoom | 50% · 60% · 70% · 80% · 90% · 100% · 110% · 120% · 130% · 140% · 150% | 100% | Scales the large home background artwork (11 unlabeled steps). Only the background image layer is scaled (layout, mask and the image transition animation stay untouched); zooming in crops around the centre of the screen, zooming out exposes the background around the edges. |
+| Home Background Vertical Offset | -25% · -20% · -15% · -10% · -5% · 0% · +5% · +10% · +15% · +20% · +25% | 0% | Moves the large home background artwork up or down (11 unlabeled steps; negative = up, positive = down, relative to screen height). Use together with zoom to avoid exposing empty edges at 100%. |
+| Home Background Alignment | Native · Contain · Stretch | Native | Controls how the large home background artwork is fitted: `Native` leaves it untouched (Steam's native cover cropping), `Contain` shows the whole image with possible bars, and `Stretch` fills without preserving aspect ratio. |
 | Footer | Steam Default · Minimal · Hidden | Steam Default | `Minimal` applies the compact footer styling; `Hidden` additionally hides the footer. |
 | Keyboard Styling | Yes · No | Yes | Applies the themed on-screen keyboard when enabled. |
 | Corner Size | Standard · Rounder · Squarer | Standard | Scales interface corner radii globally (buttons, panels, menus, toggles, keyboard keys, cover cards and other elements using the radius variables). `Rounder` uses larger radii, `Squarer` smaller ones. |
@@ -79,7 +82,7 @@ The recent-games row is always docked at the bottom, and the focused game's labe
 
 tvdeck is derived from [**tvOS Deck**](https://github.com/zoyekerako/tvos-deck) by **K€YOZ** (upstream version 1.1.0). The main differences in this build:
 
-| Area | tvOS Deck (upstream) | tvdeck 1.1.46 |
+| Area | tvOS Deck (upstream) | tvdeck 1.1.47 |
 | --- | --- | --- |
 | Option labels | Partly Chinese (`跟随系统字体`, `隐藏好友正在游玩`) | All labels in English |
 | Font control | Bundled SF Pro / Inter | No font stacks; text keeps Steam's fonts |

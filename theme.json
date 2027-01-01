@@ -1,6 +1,6 @@
 {
   "name": "tvdeck",
-  "version": "1.1.46",
+  "version": "1.1.47",
   "manifest_version": 9,
   "tabs": {
     "all": [
@@ -455,6 +455,137 @@
         "Yes": {},
         "No": {
           "css/options/main-qam-blur-off.css": [
+            "sp"
+          ]
+        }
+      }
+    },
+    "Home Background Zoom": {
+      "type": "slider",
+      "default": "​​​​​​",
+      "values": {
+        "​": {
+          "--tvdeck-home-bg-scale": [
+            "0.5"
+          ]
+        },
+        "​​": {
+          "--tvdeck-home-bg-scale": [
+            "0.6"
+          ]
+        },
+        "​​​": {
+          "--tvdeck-home-bg-scale": [
+            "0.7"
+          ]
+        },
+        "​​​​": {
+          "--tvdeck-home-bg-scale": [
+            "0.8"
+          ]
+        },
+        "​​​​​": {
+          "--tvdeck-home-bg-scale": [
+            "0.9"
+          ]
+        },
+        "​​​​​​": {},
+        "​​​​​​​": {
+          "--tvdeck-home-bg-scale": [
+            "1.1"
+          ]
+        },
+        "​​​​​​​​": {
+          "--tvdeck-home-bg-scale": [
+            "1.2"
+          ]
+        },
+        "​​​​​​​​​": {
+          "--tvdeck-home-bg-scale": [
+            "1.3"
+          ]
+        },
+        "​​​​​​​​​​": {
+          "--tvdeck-home-bg-scale": [
+            "1.4"
+          ]
+        },
+        "​​​​​​​​​​​": {
+          "--tvdeck-home-bg-scale": [
+            "1.5"
+          ]
+        }
+      }
+    },
+    "Home Background Vertical Offset": {
+      "type": "slider",
+      "default": "​​​​​​",
+      "values": {
+        "​": {
+          "--tvdeck-home-bg-y": [
+            "-25vh"
+          ]
+        },
+        "​​": {
+          "--tvdeck-home-bg-y": [
+            "-20vh"
+          ]
+        },
+        "​​​": {
+          "--tvdeck-home-bg-y": [
+            "-15vh"
+          ]
+        },
+        "​​​​": {
+          "--tvdeck-home-bg-y": [
+            "-10vh"
+          ]
+        },
+        "​​​​​": {
+          "--tvdeck-home-bg-y": [
+            "-5vh"
+          ]
+        },
+        "​​​​​​": {},
+        "​​​​​​​": {
+          "--tvdeck-home-bg-y": [
+            "5vh"
+          ]
+        },
+        "​​​​​​​​": {
+          "--tvdeck-home-bg-y": [
+            "10vh"
+          ]
+        },
+        "​​​​​​​​​": {
+          "--tvdeck-home-bg-y": [
+            "15vh"
+          ]
+        },
+        "​​​​​​​​​​": {
+          "--tvdeck-home-bg-y": [
+            "20vh"
+          ]
+        },
+        "​​​​​​​​​​​": {
+          "--tvdeck-home-bg-y": [
+            "25vh"
+          ]
+        }
+      }
+    },
+    "Home Background Alignment": {
+      "type": "slider",
+      "default": "Native",
+      "values": {
+        "Native": {},
+        "Contain": {
+          "css/options/home-bg-contain.css": [
+            "sp"
+          ]
+        },
+        "Stretch": {
+          "css/options/home-bg-stretch.css": [
             "sp"
           ]
         }

@@ -1,0 +1,4 @@
+/* Home Background Alignment: Contain (show the whole artwork; possible bars). */
+.gamepadhomerecentgames_RecentGamesBackgroundImages .gamepadhomerecentgames_RecentGamesBackgroundImage {
+  object-fit: contain;
+}

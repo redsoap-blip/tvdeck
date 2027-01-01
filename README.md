@@ -39,6 +39,9 @@
 | Focus Effect（焦点效果） | Apple TV (Parallax) · Subtle · Off | Apple TV (Parallax) |
 | Focus Sweep（聚焦扫光） | Yes · No | Yes |
 | Background（背景） | Graphite · Black (OLED) · Aurora (tvOS 26) | Graphite |
+| Home Background Zoom（主页背景缩放） | 50% · 60% · 70% · 80% · 90% · 100% · 110% · 120% · 130% · 140% · 150% | 100% |
+| Home Background Vertical Offset（主页背景上下位置） | -25% · -20% · -15% · -10% · -5% · 0% · +5% · +10% · +15% · +20% · +25% | 0% |
+| Home Background Alignment（主页背景对齐方式） | Native · Contain · Stretch | Native |
 | Corner Size（圆角大小） | Standard · Rounder · Squarer | Standard |
 | Avatar Corners（头像圆角） | Native · Rounded · Circle | Rounded |
 | Footer（底栏） | Steam Default · Minimal · Hidden | Steam Default |
@@ -54,7 +57,10 @@
 
 ## 说明
 
-- 最近游戏卡片行固定停靠在屏幕最下方，当前聚焦游戏的标签固定显示在卡片上方并隐藏「Recent Games」页头；CSS 隐藏其下方的主页 TabbedContent，并屏蔽其中项目的手柄焦点。**要让卡片成为主页最下层并避免按「下」进入隐藏栏目，必须在 CSS Loader 设置中开启 `Enable Nav Patch`。**
+- 最近游戏卡片行固定停靠在屏幕最下方，主页背景大图从视口顶部延伸到卡片行上方并按卡片簇高度自适应（任意 UI 缩放下渐变都收在卡片上方，不留空白带），当前聚焦游戏的标签固定显示在卡片上方并隐藏「Recent Games」页头；CSS 隐藏其下方的主页 TabbedContent，并屏蔽其中项目的手柄焦点。**要让卡片成为主页最下层并避免按「下」进入隐藏栏目，必须在 CSS Loader 设置中开启 `Enable Nav Patch`。**
+- `Home Background Zoom` 调整主页背景大图的缩放（50%–150%，每档 10%，共 11 档，默认 100%）：只缩放背景图所在层，不改变布局、遮罩与图片切换动画；放大后以画面中心为基准裁切，缩小后四周会露出底色。滑杆不显示档位文字，按刻度位置调节。
+- `Home Background Vertical Offset` 调整主页背景大图的上下位置（-25% 到 +25%，每档 5%，共 11 档，默认 0%；负值上移、正值下移，按屏幕高度计算）。滑杆不显示档位文字，按刻度位置调节。建议配合放大使用，避免 100% 时边缘露出空隙。
+- `Home Background Alignment` 控制主页背景大图的填充方式：`Native` 不做任何处理（默认，走 Steam 原生等比铺满裁切），`Contain` 完整显示整张图（可能上下或左右留边），`Stretch` 拉伸铺满（不保持比例）。
 - Steam 在部分详情页控件外单独绘制焦点环。tvdeck 会让该轮廓沿用主题圆角，同时保留 Steam 原生描边与动画。
 - 封面卡片始终保留圆角与裁剪（半径由 `Corner Size` 控制）；`Home Card Lift` 开启时叠加浮起外观（玻璃底、休止/聚焦阴影与聚焦提亮）并去掉四边亮光（含 Steam 原生聚焦 2px 白框），关闭后恢复 Steam 原生描边与聚焦白框；焦点缩放与视差由 `Focus Effect` 控制；封面聚焦扫光由独立开关 `Focus Sweep` 控制：`Yes`（默认）为 Steam 原生扫光，`No` 为关闭扫光。
 - `Corner Size` 统一缩放界面圆角：`Standard` 为默认半径，`Rounder` 更圆，`Squarer` 更方；影响按钮、面板、菜单、开关、键盘按键、封面卡片等使用圆角变量的元素。

@@ -39,6 +39,9 @@ The folder name must stay `tvdeck`: CSS Loader serves theme files by folder name
 | Focus Effect | Apple TV (Parallax) · Subtle · Off | Apple TV (Parallax) |
 | Focus Sweep | Yes · No | Yes |
 | Background | Graphite · Black (OLED) · Aurora (tvOS 26) | Graphite |
+| Home Background Zoom | 50% · 60% · 70% · 80% · 90% · 100% · 110% · 120% · 130% · 140% · 150% | 100% |
+| Home Background Vertical Offset | -25% · -20% · -15% · -10% · -5% · 0% · +5% · +10% · +15% · +20% · +25% | 0% |
+| Home Background Alignment | Native · Contain · Stretch | Native |
 | Corner Size | Standard · Rounder · Squarer | Standard |
 | Avatar Corners | Native · Rounded · Circle | Rounded |
 | Footer | Steam Default · Minimal · Hidden | Steam Default |
@@ -54,7 +57,10 @@ The folder name must stay `tvdeck`: CSS Loader serves theme files by folder name
 
 ## Notes
 
-- The recent-games row is docked at the bottom edge of the home screen, with the focused game's label above the cards and the "Recent Games" header hidden. CSS hides the tabbed content below and removes its items from gamepad focus. **To keep the card row as the bottom-most home layer and prevent Down from entering the hidden section, enable `Enable Nav Patch` in CSS Loader settings.**
+- The recent-games row is docked at the bottom edge of the home screen. The large home background artwork runs from the top of the viewport down to the card row and adapts to the card cluster height (so its fade always ends above the cards without an empty band at any UI scale), with the focused game's label above the cards and the "Recent Games" header hidden. CSS hides the tabbed content below and removes its items from gamepad focus. **To keep the card row as the bottom-most home layer and prevent Down from entering the hidden section, enable `Enable Nav Patch` in CSS Loader settings.**
+- `Home Background Zoom` scales the large home background artwork (50%–150% in 10% steps, 11 steps total, default 100%). It only scales the background image layer, leaving layout, masks and the image transition animation untouched; zooming in crops around the centre of the screen, while zooming out exposes the background around the edges. The slider has no step labels; use the notch positions.
+- `Home Background Vertical Offset` moves the large home background artwork up or down (-25% to +25% in 5% steps, 11 steps total, default 0%; negative moves up, positive moves down, relative to screen height). The slider has no step labels; use the notch positions. Use it together with zoom to avoid exposing empty edges at 100%.
+- `Home Background Alignment` controls how the large home background artwork is fitted: `Native` leaves it untouched (default, Steam's native cover cropping), `Contain` shows the whole image (with possible bars at the sides or top/bottom), and `Stretch` fills the screen without preserving aspect ratio.
 - Steam draws a separate focus ring around some detail-page controls. tvdeck rounds that outline to match the theme while leaving Steam's native stroke and animation intact.
 - Home and Library cover cards always keep rounded corners and clipping (radius set by `Corner Size`). With `Home Card Lift` enabled, they get the lift styling (glass base, resting/focus shadow and focus brightness) with bright outlines removed (including Steam's native 2px focus outline); turning it off restores Steam's native border and focus outline. Focus scaling and parallax remain controlled by `Focus Effect`. The cover focus sweep is controlled by a separate `Focus Sweep` toggle: `Yes` (default) uses Steam's native sweep and `No` turns it off.
 - `Corner Size` scales the interface corner radii globally: `Standard` keeps the default radii, `Rounder` makes them rounder and `Squarer` makes them squarer; it affects buttons, panels, menus, toggles, keyboard keys, cover cards and other elements that use the radius variables.

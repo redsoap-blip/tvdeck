@@ -43,12 +43,14 @@
   padding-bottom: 4px;
 }
 
-/* 5) Das große Hintergrundbild bleibt oben, wenn nur "at bottom" aktiv ist.
-      Geometrie: Höhe = Clusterhöhe (100%) + ursprüngliches 24vh-Padding,
-      Verschiebung hebt es exakt auf y=0 des Viewports; das 20px-Padding des
-      Abschnitts (Label-Zone) wird mit eingerechnet. */
+/* 5) Das große Hintergrundbild beginnt am Viewport oben und reicht bis knapp
+      unter die Kartenzeile. Höhe = Abstand Viewport → Karten-Cluster + 76px
+      (72px Grid-Padding-top + 24px Überlappung − 20px Section-Padding-bottom);
+      da 100% die Cluster-Höhe ist, passt sich das Bild jeder UI-Skalierung an
+      und die Masken-Gradienten enden immer direkt über/unter den Karten. */
 .gamepadhome_RecentSection_39tNv .gamepadhomerecentgames_RecentGamesBackgroundContainer {
-  --tvdeck-art-pad: clamp(54px, 24vh, 210px);
-  height: calc(100% + var(--tvdeck-art-pad));
-  transform: translateY(calc(100% - 100vh - var(--tvdeck-art-pad) + var(--tvdeck-label-gap) + 8px));
+  top: calc(100% - 100vh + var(--tvdeck-label-gap) + 8px);
+  bottom: auto;
+  height: calc(100vh - 100% + 76px);
+  transform: none;
 }
