@@ -44,7 +44,7 @@ Shots taken at 3840×2160 with default options on a 16:9 setup. They live in the
 ## Installation
 
 1. Install **Decky Loader** and then the **CSS Loader** plugin from Decky's plugin store.
-2. Download the release archive (`tvdeck-1.1.48.zip`) and extract it so that the folder is named `tvdeck`.
+2. Download the release archive (`tvdeck-1.1.49.zip`) and extract it so that the folder is named `tvdeck`.
    The archive is an install-only package (`theme.json`, `LICENSE`, `css/`); it contains no README or screenshots.
 3. Copy that folder to `~/homebrew/themes/tvdeck`.
    The final path should be `~/homebrew/themes/tvdeck/theme.json`.
@@ -75,7 +75,9 @@ Keep the extracted folder named `tvdeck`, because theme assets are served by fol
 | Context Menu Background | No Scrim · Native · Blur | Blur | Controls the full-screen modal backdrop behind context menus. `No Scrim` removes dim and blur; `Native` restores Steam's `rgba(0,0,0,.85)` + `blur(3px)`; `Blur` applies the theme's `rgba(0,0,0,.52)` + `blur(26px) saturate(140%)`. |
 | Main/QAM Background Dim | Yes · No | Yes | Toggle the main-window backdrop dim (`rgba(0,0,0,0.7)`); `No` makes it transparent while keeping blur. Applies to both Main Menu and Quick Access (pure CSS). |
 | Main/QAM Background Blur | Yes · No | Yes | Toggle the main-window backdrop blur (`blur(8px)`); `No` removes blur while keeping dim. Applies to both Main Menu and Quick Access (pure CSS). |
-| Main/QAM Panel Blur | Yes · No | Yes | Toggle the gamescope compositor blur behind the panels. `Yes` keeps mode 1 on (native mode 0 requests are corrected back to 1); `No` sends mode 0 and blocks native mode 1 requests. Visible only while a game is running; the Big Picture home has no game image to blur. The option only writes marker-only CSS (`--tvdeck-panel-blur`); the injection is done by the separately packaged `panel-blur` script, which is not shipped in this zip. |
+| Main/QAM Panel Blur | Yes · No | No | Toggle the gamescope compositor blur behind the panels. `Yes` keeps mode 1 on (native mode 0 requests are corrected back to 1); `No` sends mode 0 and blocks native mode 1 requests. Visible only while a game is running; the Big Picture home has no game image to blur. The option only writes marker-only CSS (`--tvdeck-panel-blur`); the injection is done by the separately packaged **A version** of the [tvdeck-panel-blur](https://github.com/redsoap-blip/tvdeck-panel-blur) script, which must be installed separately. |
+
+**`Main/QAM Panel Blur` requires installing a script yourself**: install the **A version** (linked to this theme switch) from [redsoap-blip/tvdeck-panel-blur](https://github.com/redsoap-blip/tvdeck-panel-blur): `curl -fsSL https://raw.githubusercontent.com/redsoap-blip/tvdeck-panel-blur/main/a/install.sh | bash`. Without that script the toggle has no effect and blur stays native; the same repository also offers a B version that is standalone and not linked to the theme switch.
 
 The recent-games row is always docked at the bottom, and the focused game's label always sits above the card row with the "Recent Games" header hidden; neither has a switch. Home/Library cards always keep rounded corners and clipping; `Home Card Lift` toggles the lift styling and borderless finish layered on top.
 
@@ -83,7 +85,7 @@ The recent-games row is always docked at the bottom, and the focused game's labe
 
 tvdeck is derived from [**tvOS Deck**](https://github.com/zoyekerako/tvos-deck) by **K€YOZ** (upstream version 1.1.0). The main differences in this build:
 
-| Area | tvOS Deck (upstream) | tvdeck 1.1.48 |
+| Area | tvOS Deck (upstream) | tvdeck 1.1.49 |
 | --- | --- | --- |
 | Option labels | Partly Chinese (`跟随系统字体`, `隐藏好友正在游玩`) | All labels in English |
 | Font control | Bundled SF Pro / Inter | No font stacks; text keeps Steam's fonts |

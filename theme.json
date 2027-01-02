@@ -1,6 +1,6 @@
 {
   "name": "tvdeck",
-  "version": "1.1.48",
+  "version": "1.1.49",
   "manifest_version": 9,
   "tabs": {
     "all": [
@@ -462,7 +462,7 @@
     },
     "Main/QAM Panel Blur": {
       "type": "checkbox",
-      "default": "Yes",
+      "default": "No",
       "values": {
         "Yes": {
           "css/options/panel-blur-on.css": [
