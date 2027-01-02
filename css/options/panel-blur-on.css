@@ -1,0 +1,4 @@
+/* Main/QAM Panel Blur · Yes：纯状态标记，不改任何外观。
+   独立打包的 tvdeck-panel-blur 脚本在 SP 页面用 MutationObserver 监听 CSS Loader 注入/移除
+   <style class="css-loader-style">，变化时读这个变量判断开关档位（1 = Yes / 0 = No），不需要任何轮询。 */
+:root { --tvdeck-panel-blur: 1; }

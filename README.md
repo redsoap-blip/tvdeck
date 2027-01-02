@@ -54,6 +54,7 @@
 | Context Menu Background（呼出菜单背景） | No Scrim · Native · Blur | Blur |
 | Main/QAM Background Dim（主菜单/QAM 背景暗化） | Yes · No | Yes |
 | Main/QAM Background Blur（主菜单/QAM 背景模糊） | Yes · No | Yes |
+| Main/QAM Panel Blur（面板后方系统级模糊） | Yes · No | Yes |
 
 ## 说明
 
@@ -68,6 +69,8 @@
 - `Hide Avatar Frame` 默认 `Yes` 隐藏 Steam 自定义头像框（含好友悬浮弹窗内的头像框），头像按 `Avatar Corners` 正常显示；`No` 显示头像框。
 - `Main/QAM Panel Transparency` 以 11 档无文字滑杆（与 Steam 音量滑杆同样不显示档位文字）控制主菜单、游戏内导航列/App 列与 QAM 面板的底色透明度：最左端保留 Steam 原生不透明底色（默认），向右逐档线性递增透明度，最右端为原 `Yes` 的 `rgba(52,52,58,0.62)`（alpha 从 0.962 到 0.62）。本滑杆只管面板自身底色透明度，不含背景模糊。
 - `Main/QAM Background Dim` 与 `Main/QAM Background Blur` 分别独立控制呼出主菜单（Main）或快捷访问（QAM）时主窗口背景遮罩的暗化与模糊（两个菜单同时生效、纯 CSS 实现）：默认均为 `Yes`（原生 `rgba(0,0,0,0.7)` 暗化 + `blur(8px)`）；`Main/QAM Background Dim` 设为 `No` 去暗化留模糊，`Main/QAM Background Blur` 设为 `No` 去模糊留暗化，两者都设为 `No` 则暗化与模糊皆无。这两个开关只管主窗口遮罩这一层 CSS。
+- `Main/QAM Panel Blur` 是面板后方 gamescope 合成器模糊的开关：`Yes`（默认）时主窗口 blur 常驻为 mode 1（不随菜单开合撤销，原生请求 mode 0 会被校正回 1）；`No` 时发送 mode 0 并拦截原生 mode 1 请求。模糊为全局共享，Main 与 QAM 都会透出；**只有游戏运行、有可模糊的游戏画面时才可见，大屏主页本身看不到这层模糊**。
+- 该开关本身只写入一段纯标记 CSS（`:root { --tvdeck-panel-blur: 1 }` / `0`，无视觉变化）；真正的注入由**独立打包、不随主题 zip 发布**的 `panel-blur` 脚本完成：在 SP 页面用 MutationObserver 读该变量，经 BroadcastChannel 通知 SharedJSContext 调 `Gamescope.SetBlurParams#1`，事件驱动、零轮询。未部署该脚本时开关不接管，模糊维持 Steam 原生行为。
 - Steam 菜单与快捷访问是独立的覆盖窗口，无法模糊其后的游戏画面，因此使用不透明玻璃底色。
 - 主题不设置任何字体栈，文字沿用 Steam 自身字体，把字体控制权留给字体插件。
 - 非官方粉丝主题，与 Apple、Valve 无关联。

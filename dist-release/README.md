@@ -75,6 +75,7 @@ Keep the extracted folder named `tvdeck`, because theme assets are served by fol
 | Context Menu Background | No Scrim · Native · Blur | Blur | Controls the full-screen modal backdrop behind context menus. `No Scrim` removes dim and blur; `Native` restores Steam's `rgba(0,0,0,.85)` + `blur(3px)`; `Blur` applies the theme's `rgba(0,0,0,.52)` + `blur(26px) saturate(140%)`. |
 | Main/QAM Background Dim | Yes · No | Yes | Toggle the main-window backdrop dim (`rgba(0,0,0,0.7)`); `No` makes it transparent while keeping blur. Applies to both Main Menu and Quick Access (pure CSS). |
 | Main/QAM Background Blur | Yes · No | Yes | Toggle the main-window backdrop blur (`blur(8px)`); `No` removes blur while keeping dim. Applies to both Main Menu and Quick Access (pure CSS). |
+| Main/QAM Panel Blur | Yes · No | Yes | Toggle the gamescope compositor blur behind the panels. `Yes` keeps mode 1 on (native mode 0 requests are corrected back to 1); `No` sends mode 0 and blocks native mode 1 requests. Visible only while a game is running; the Big Picture home has no game image to blur. The option only writes marker-only CSS (`--tvdeck-panel-blur`); the injection is done by the separately packaged `panel-blur` script, which is not shipped in this zip. |
 
 The recent-games row is always docked at the bottom, and the focused game's label always sits above the card row with the "Recent Games" header hidden; neither has a switch. Home/Library cards always keep rounded corners and clipping; `Home Card Lift` toggles the lift styling and borderless finish layered on top.
 

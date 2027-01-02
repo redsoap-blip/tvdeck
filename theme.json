@@ -460,6 +460,22 @@
         }
       }
     },
+    "Main/QAM Panel Blur": {
+      "type": "checkbox",
+      "default": "Yes",
+      "values": {
+        "Yes": {
+          "css/options/panel-blur-on.css": [
+            "sp"
+          ]
+        },
+        "No": {
+          "css/options/panel-blur-off.css": [
+            "sp"
+          ]
+        }
+      }
+    },
     "Home Background Zoom": {
       "type": "slider",
       "default": "​​​​​​",

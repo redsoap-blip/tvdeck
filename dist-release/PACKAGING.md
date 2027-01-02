@@ -40,6 +40,8 @@ tvdeck-1.1.48.zip
             ├── focus-sweep-off.css
             ├── main-qam-dim-off.css
             ├── main-qam-blur-off.css
+            ├── panel-blur-on.css
+            ├── panel-blur-off.css
             ├── home-bg-contain.css
             ├── home-bg-stretch.css
 ```
@@ -72,7 +74,7 @@ tvdeck/
 - Every file under `css/` and `css/options/` referenced by `theme.json`.
 - No font assets and no `font-family` declarations: typography is left to Steam and to Decky's font plugin.
 
-This yields exactly 31 files: `theme.json` + `LICENSE` + 29 CSS files. The archive is an install-only package for CSS Loader.
+This yields exactly 33 files: `theme.json` + `LICENSE` + 31 CSS files. The archive is an install-only package for CSS Loader.
 
 ## Must be excluded
 
@@ -146,7 +148,8 @@ CSS Loader installs themes under `~/homebrew/themes/<folder>`. Unzipping the arc
 - [ ] `Corner Size` defaults to `Standard`; `Rounder` and `Squarer` override `--tvdeck-r-xs/s/m/l/xl`, `--tvdeck-r-key` and `--tvdeck-card-r`, and no radius literals remain in controls.css, qam.css, keyboard.css or the collapsed main menu row.
 - [ ] Check against the current Steam client on the test device; do not claim a specific Steam version in the README.
 - [ ] `Main/QAM Background Dim` and `Main/QAM Background Blur` are checkboxes defaulting to `Yes`; their `No` values inject `css/options/main-qam-dim-off.css` and `css/options/main-qam-blur-off.css` respectively on `sp`.
-- [ ] Zip holds exactly 31 files (theme.json + LICENSE + 29 CSS) and only the folders `tvdeck/`, `tvdeck/css/`, `tvdeck/css/options/`.
+- [ ] `Main/QAM Panel Blur` is a checkbox defaulting to `Yes`; `Yes`/`No` inject `css/options/panel-blur-on.css` / `css/options/panel-blur-off.css` on `sp` writing `--tvdeck-panel-blur: 1` / `0`; the blur daemon/scripts are not part of this zip.
+- [ ] Zip holds exactly 33 files (theme.json + LICENSE + 31 CSS) and only the folders `tvdeck/`, `tvdeck/css/`, `tvdeck/css/options/`.
 - [ ] Zip contains no `README.md` and no `screenshots/` entry (install-only package).
 - [ ] Screenshots in the repository are current; they are referenced by the repo README only.
 - [ ] Confirm the MIT licence text and the upstream copyright notice (`Copyright (c) 2026 tvOS Deck contributors`) are present in the zip.
