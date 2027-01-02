@@ -52,8 +52,8 @@ The folder name must stay `tvdeck`: CSS Loader serves theme files by folder name
 | Home Card Lift | Yes · No | Yes |
 | Main/QAM Panel Transparency | 11 unlabeled steps (Native → most transparent) | Leftmost (Native) |
 | Context Menu Background | No Scrim · Native · Blur | Blur |
-| Main/QAM Dim | Yes · No | Yes |
-| Main/QAM Blur | Yes · No | Yes |
+| Main/QAM Background Dim | Yes · No | Yes |
+| Main/QAM Background Blur | Yes · No | Yes |
 
 ## Notes
 
@@ -67,7 +67,7 @@ The folder name must stay `tvdeck`: CSS Loader serves theme files by folder name
 - `Avatar Corners` controls the corner radius of all avatars (friend lists, game details, QAM, activity feed, friend hover popup and bottom-right notifications): `Native` leaves Steam's native look untouched, `Rounded` uses the `Corner Size` small radius, `Circle` makes them round.
 - `Hide Avatar Frame` defaults to `Yes` and hides Steam custom avatar frames (including those in the friend hover popup), with avatars following `Avatar Corners`; `No` shows the frames.
 - `Main/QAM Panel Transparency` controls the panel surface opacity of the Main Menu, in-game navigation/App columns and QAM with an 11-step unlabeled slider (like Steam's volume slider, with no step text): the leftmost position (default) keeps Steam's opaque panel surface, and moving right increases transparency linearly from `rgba(52,52,58,0.962)` to `rgba(52,52,58,0.62)` (the former `Yes`). This slider only changes the panel's own background opacity, without adding backdrop blur.
-- `Main/QAM Dim` and `Main/QAM Blur` independently control the dim and blur of the main-window backdrop layer shown when opening the Main Menu or Quick Access Menu (both menus share it, pure CSS): both default to `Yes` (native `rgba(0,0,0,0.7)` dim + `blur(8px)`). Setting `Main/QAM Dim` to `No` removes the dim while keeping blur, setting `Main/QAM Blur` to `No` removes the blur while keeping dim, and setting both to `No` removes both. These two toggles only cover that CSS backdrop layer.
+- `Main/QAM Background Dim` and `Main/QAM Background Blur` independently control the dim and blur of the main-window backdrop layer shown when opening the Main Menu or Quick Access Menu (both menus share it, pure CSS): both default to `Yes` (native `rgba(0,0,0,0.7)` dim + `blur(8px)`). Setting `Main/QAM Background Dim` to `No` removes the dim while keeping blur, setting `Main/QAM Background Blur` to `No` removes the blur while keeping dim, and setting both to `No` removes both. These two toggles only cover that CSS backdrop layer.
 - The Steam menu and Quick Access are separate overlay windows and cannot blur the game behind them, so they use
   opaque glass.
 - The theme sets no font stacks; text keeps Steam's own fonts so font plugins stay in control.

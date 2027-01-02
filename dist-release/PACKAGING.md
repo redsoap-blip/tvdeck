@@ -7,7 +7,7 @@ This file describes how to build and check the release archive. It does not desc
 The zip must contain a single top-level folder named `tvdeck`, not loose files:
 
 ```
-tvdeck-1.1.47.zip
+tvdeck-1.1.48.zip
 └── tvdeck/
     ├── theme.json
     ├── LICENSE
@@ -63,7 +63,7 @@ tvdeck/
 
 ## File name
 
-`tvdeck-1.1.47.zip` — theme name plus the `version` value from `theme.json`.
+`tvdeck-1.1.48.zip` — theme name plus the `version` value from `theme.json`.
 
 ## Must be included
 
@@ -95,7 +95,7 @@ Run from the parent directory of the theme, so the zip root is the folder itself
 
 ```
 cd "$HOME/homebrew/themes"      # <themes-dir>: the parent folder of tvdeck/
-zip -r tvdeck-1.1.47.zip tvdeck \
+zip -r tvdeck-1.1.48.zip tvdeck \
   -x "tvdeck/config_USER.json" \
   -x "tvdeck/README.md" \
   -x "tvdeck/README.en.md" \
@@ -111,7 +111,7 @@ zip -r tvdeck-1.1.47.zip tvdeck \
 Then verify the contents before release:
 
 ```
-unzip -l tvdeck-1.1.47.zip
+unzip -l tvdeck-1.1.48.zip
 ```
 
 The first path component of every entry must be `tvdeck/`.
@@ -126,7 +126,7 @@ CSS Loader installs themes under `~/homebrew/themes/<folder>`. Unzipping the arc
 
 ## Pre-release checklist (manual)
 
-- [ ] `theme.json` parses as JSON; `name` is `tvdeck`, `version` is `1.1.47`, `manifest_version` is `9`, `author` is `Honchane`, and `id` is unchanged.
+- [ ] `theme.json` parses as JSON; `name` is `tvdeck`, `version` is `1.1.48`, `manifest_version` is `9`, `author` is `Honchane`, and `id` is unchanged.
 - [ ] Every path in `inject` and every patch value path exists inside the zip.
 - [ ] `.focusring_FocusRing` gets `--tvdeck-r-m` while native outline width, colour, offset and animation remain unchanged.
 - [ ] `config_USER.json` is absent from the zip.
@@ -145,7 +145,7 @@ CSS Loader installs themes under `~/homebrew/themes/<folder>`. Unzipping the arc
 - [ ] `Home Card Lift` defaults to `Yes` and injects `css/home-card-lift.css` on `sp`; with `No` the lift styling is gone but rounded corners/clipping remain (from `css/home.css`, radius via `--tvdeck-card-r`) and Steam's default focus outline shows.
 - [ ] `Corner Size` defaults to `Standard`; `Rounder` and `Squarer` override `--tvdeck-r-xs/s/m/l/xl`, `--tvdeck-r-key` and `--tvdeck-card-r`, and no radius literals remain in controls.css, qam.css, keyboard.css or the collapsed main menu row.
 - [ ] Check against the current Steam client on the test device; do not claim a specific Steam version in the README.
-- [ ] `Main/QAM Dim` and `Main/QAM Blur` are checkboxes defaulting to `Yes`; their `No` values inject `css/options/main-qam-dim-off.css` and `css/options/main-qam-blur-off.css` respectively on `sp`.
+- [ ] `Main/QAM Background Dim` and `Main/QAM Background Blur` are checkboxes defaulting to `Yes`; their `No` values inject `css/options/main-qam-dim-off.css` and `css/options/main-qam-blur-off.css` respectively on `sp`.
 - [ ] Zip holds exactly 31 files (theme.json + LICENSE + 29 CSS) and only the folders `tvdeck/`, `tvdeck/css/`, `tvdeck/css/options/`.
 - [ ] Zip contains no `README.md` and no `screenshots/` entry (install-only package).
 - [ ] Screenshots in the repository are current; they are referenced by the repo README only.

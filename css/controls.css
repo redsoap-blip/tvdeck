@@ -88,6 +88,20 @@ button.gamepaddropdown_DropDownControlButton.DialogButton {
 }
 
 /* --------------------------------------------------------------------------
+   分段单选（Shared_Radio_Group，例如截图筛选的“媒体类型”）
+   Steam 原生容器与 RadioButton 只有 2px 圆角，而焦点环已是圆角胶囊，
+   选中项的蓝色方角会从焦点环四角露出，外层灰条也仍是直角。
+   容器与按钮统一胶囊圆角，与焦点环及其他按钮保持一致。
+   -------------------------------------------------------------------------- */
+.Shared_Radio_Group {
+  border-radius: var(--tvdeck-r-pill) !important;
+}
+
+.Shared_Radio_Group .RadioButton {
+  border-radius: var(--tvdeck-r-pill) !important;
+}
+
+/* --------------------------------------------------------------------------
    Listenzeilen (Einstellungen, QAM, Dialoge)
    -------------------------------------------------------------------------- */
 .gamepaddialog_Field {

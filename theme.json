@@ -1,6 +1,6 @@
 {
   "name": "tvdeck",
-  "version": "1.1.47",
+  "version": "1.1.48",
   "manifest_version": 9,
   "tabs": {
     "all": [
@@ -436,7 +436,7 @@
         "Blur": {}
       }
     },
-    "Main/QAM Dim": {
+    "Main/QAM Background Dim": {
       "type": "checkbox",
       "default": "Yes",
       "values": {
@@ -448,7 +448,7 @@
         }
       }
     },
-    "Main/QAM Blur": {
+    "Main/QAM Background Blur": {
       "type": "checkbox",
       "default": "Yes",
       "values": {
